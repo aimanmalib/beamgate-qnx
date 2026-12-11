@@ -31,7 +31,7 @@ These lessons are taught with slides. I wanted a system you can run, break and f
 
 ## How it works
 
-- **Scenarios.** Plain text files: at tick N, press a key; at tick M, kill or stall a process or corrupt a value; then state the expected outcome (`BLOCKED`, `UNSAFE` or `DELIVERED`).
+- **Scenarios.** Plain text files: at tick N, press a key; at tick M, kill or stall a process, corrupt a value, or have a process try to switch the beam on by itself; then state the expected outcome (`BLOCKED`, `UNSAFE` or `DELIVERED`).
 - **The monolith.** One process with one shared setup record and a tick-driven task loop. I wrote it from the published report to reproduce two bug classes: an operator edit that lands after the setup check, and an 8-bit counter that wraps to zero so the check is skipped.
 - **beamgate.** The same machine as separate QNX processes. `bg-console` takes operator input. `bg-verify` compares the prescription with what the simulated hardware reports and issues a numbered setup token that expires after a set number of ticks. `bg-dose` runs twice, as two independent dose channels. `bg-interlock` is the only process allowed to open `/dev/beamgate/beam` for writing, and it does so only with a valid token, fresh heartbeats from every role and both dose channels in range. `bg-hw` is the resource manager that simulates the hardware. `bg-launch` starts everything, locks process abilities and treats any dead child as beam off.
 - **One rulebook.** Every safety rule lives once, in `src/core/`, in portable C. The QNX processes call it. The host tests call it. Nothing is duplicated.
@@ -72,6 +72,7 @@ From a Linux machine that reaches the target over SSH (host alias `qnx-target`, 
 scripts/qnx-sync.sh            # send the committed tree (git archive HEAD) to ~/beamgate on the target
 scripts/qnx-build.sh           # make qnx, natively on the target
 scripts/qnx-run.sh scenarios/history/*.scn   # both designs on QNX; logs land in results/qnx/
+scripts/qnx-run.sh --tag faults scenarios/faults/*.scn   # the injected faults
 ```
 
 The QNX process layer in `src/qnx/` is wrapped in `#if defined(__QNX__)`, so a host build compiles it to an empty unit. The host gate still compiles every file of it with `-fsyntax-only` against a small declaration shim in `tests/qnx_shim/`. That catches my own C mistakes. Agreement with the real QNX API is checked only by the native build on the target.
@@ -91,6 +92,8 @@ beamgate is designed around QNX features, not just compiled for QNX. Each role i
 
 The role logic is shared with the host harness (`src/core/roles.c`), so a QNX run and a host run make the same decisions through the same rules in `src/core/rules.c`. `docs/decisions/0004-qnx-process-layer.md` records the process map, the message order and why `sudo` is needed. The target is QNX 8.0 on x86_64 in QEMU, built natively with clang. The four history scenarios have run on the target, each on both designs: [`results/qnx/RUN.md`](results/qnx/RUN.md) lists the 8 runs, and each `results/qnx/history-*.jsonl` file starts with the target's `uname -a` and the repo commit. On QNX the six processes produce the same event stream, line for line, as the host harness, and the monolith built on QNX matches the monolith built on Linux. `tests/test_qnx_results.py` checks this on every host test run. `docs/decisions/0005-runs-on-the-target.md` records how runs are made.
 
+The seven fault scenarios in `scenarios/faults/` have also run on the target, on both designs ([`results/qnx/RUN-faults.md`](results/qnx/RUN-faults.md), 14 runs). On QNX the faults are real: `SIGKILL` on the console, verify or interlock process, a dose process that stops counting, a dose process whose self-check fails, and a console process that opens `/dev/beamgate/beam` for writing. The resource manager refused that open with `EPERM` (`results/qnx/faults-forge-beam-beamgate.jsonl` records the pid it refused). beamgate stopped or refused the beam in all 7. The monolith gave an unsafe beam in 4 of them. Where no process dies, the QNX event stream equals the host stream line for line. `tests/test_qnx_faults.py` checks these logs. `docs/decisions/0006-fault-injection.md` records the fault model.
+
 ## Status
 
 What exists today:
@@ -108,9 +111,10 @@ What exists today:
 - `bg-replay` and four scenarios in `scenarios/history/`: `edit-race`, `counter-rollover`, and two normal treatments. On the host, the monolith gives an unsafe beam on the first two and beamgate blocks both with a named rule; both deliver the normal treatments.
 - Sabotage tests: the host gate builds a broken copy (rules removed, or the counter bug fixed) and checks that the scenarios notice.
 - Runs on a real QNX 8.0 target (x86_64, QEMU): the four history scenarios on both designs, with the same outcomes as on the host (`results/qnx/RUN.md`). `scripts/qnx-sync.sh`, `qnx-build.sh` and `qnx-run.sh` make the runs.
+- Seven fault scenarios in `scenarios/faults/`, run on the host and on QNX (`results/qnx/RUN-faults.md`): beamgate blocks all 7 with a named reason, the monolith gives an unsafe beam in 4.
 - Decision records in [`docs/decisions/`](docs/decisions/).
 
-What comes next, in order: fault injection on QNX, the adversary, and a replay dashboard.
+What comes next, in order: the adversary and a replay dashboard.
 
 ## Tests
 

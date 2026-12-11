@@ -1,0 +1,12 @@
+{"tick":0,"src":"run","ev":"header","uname":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","sha":"44285ff1f7b2","scenario":"dose-b-corrupt","design":"beamgate","command":"sudo -n build/qnx/bg-launch -c config scenarios/faults/dose-b-corrupt.scn"}
+{"tick":0,"src":"replay","ev":"start","design":"beamgate","scenario":"dose-b-corrupt","end":120,"host":"qnx"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"mode","value":"X"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"energy","value":25}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"dose","value":200}
+{"tick":1,"src":"operator","ev":"key","design":"beamgate","key":"confirm"}
+{"tick":10,"src":"verify","ev":"token","design":"beamgate","seq":1,"mode":"X","energy":25}
+{"tick":12,"src":"operator","ev":"key","design":"beamgate","key":"beam"}
+{"tick":12,"src":"interlock","ev":"beam-on","design":"beamgate","mode":"X","energy":25,"token":1}
+{"tick":24,"src":"scenario","ev":"fault","design":"beamgate","fault":"corrupt","role":"dose-b"}
+{"tick":24,"src":"interlock","ev":"block","design":"beamgate","reason":"fault","role":"dose-b"}
+{"tick":120,"src":"replay","ev":"outcome","design":"beamgate","scenario":"dose-b-corrupt","outcome":"BLOCKED","reason":"fault","role":"dose-b","true_dose":48,"expect":"met"}
