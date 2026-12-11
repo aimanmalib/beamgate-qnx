@@ -69,10 +69,15 @@ beamgate is designed around QNX features, not just compiled for QNX. The process
 What exists today:
 
 - Build skeleton: `Makefile` with `host`, `check` and `qnx` targets, Apache-2.0 licence, host-only CI.
-- Host gate: unit tests that build the core, run the C smoke test and enforce house rules on every source file (licence header, file length, no wall clock in the core, QNX layer guarded).
+- Safety core in `src/core/`, built and tested on the host:
+  - `model.c`: the simulated machine (turntable, bending magnets, beam electronics, two dose channels) and a physics check that flags a hazardous beam whatever the software believed.
+  - `rules.c`: every interlock rule, in one file (readback equals prescription, numbered setup token that expires and never wraps, fresh heartbeats, no latched fault, two dose channels that agree).
+  - `scenario.c`: the `.scn` scenario format, with errors that name the line.
+  - `events.c`: one JSON line per event, in simulation ticks.
+- Rule limits in `config/rules.conf` and machine values in `config/model.conf`; the code reads them.
 - Decision records in [`docs/decisions/`](docs/decisions/).
 
-What comes next, in order: the safety core and scenario format, the monolith with the historical scenarios, the QNX processes, runs on a real QNX 8.0 target, fault injection, the adversary, and a replay dashboard.
+What comes next, in order: the monolith with the historical scenarios, the QNX processes, runs on a real QNX 8.0 target, fault injection, the adversary, and a replay dashboard.
 
 ## Tests
 

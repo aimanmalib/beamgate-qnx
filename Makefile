@@ -43,7 +43,7 @@ $(HOST_DIR)/libbgcore.a: $(HOST_CORE_OBJ)
 	@mkdir -p $(@D)
 	ar rcs $@ $^
 
-$(HOST_DIR)/tests/%: tests/c/%.c $(HOST_DIR)/libbgcore.a
+$(HOST_DIR)/tests/%: tests/c/%.c tests/c/check.h $(HOST_DIR)/libbgcore.a
 	@mkdir -p $(@D)
 	$(HOST_CC) $(CSTD) $(WARN) $(CPPFLAGS) $(CFLAGS) $< $(HOST_DIR)/libbgcore.a -o $@
 
