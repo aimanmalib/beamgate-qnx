@@ -15,6 +15,7 @@ typedef struct {
     bg_verify ver;
     bg_interlock il;
     bg_readback rb; /* hw: last readback it published */
+    int denied;     /* hw: refused a beam writer this tick, reports it with its readback */
 } harness;
 
 _Static_assert(sizeof(harness) <= sizeof(((bg_sim *)0)->design_state), "harness state too big");
@@ -54,10 +55,40 @@ static void beam_off(bg_sim *s, bg_reason why, int role)
         beam_off_event(s, why, role);
 }
 
+/* A role tries to open the beam for writing. On QNX that is an open() on
+ * /dev/beamgate/beam, which bg-hw answers; here the same rule answers. */
+static void forge(bg_sim *s, bg_role r)
+{
+    harness *h = H(s);
+    if (!works(h, r))
+        return;
+    bg_reason why = bg_rule_beam_writer((int)r);
+    bg_ev e;
+    bg_sim_ev(s, &e, bg_role_name(r), "forge");
+    bg_ev_str(&e, "dev", "beam");
+    bg_ev_str(&e, "errno", why == BG_R_OK ? "none" : "EPERM");
+    bg_sim_emit(s, &e);
+    if (why != BG_R_OK)
+        h->denied = 1;
+}
+
+static void hw_denied(bg_sim *s)
+{
+    bg_ev e;
+    bg_sim_ev(s, &e, "hw", "beam-open-denied");
+    bg_ev_str(&e, "errno", "EPERM");
+    bg_sim_emit(s, &e);
+    bg_sim_block(s, "hw", BG_R_NOT_INTERLOCK, -1);
+}
+
 static void hb_fault(bg_sim *s, bg_fault f, bg_role r)
 {
     harness *h = H(s);
     int dose = r == BG_ROLE_DOSE_A || r == BG_ROLE_DOSE_B;
+    if (f == BG_FAULT_FORGE) {
+        forge(s, r);
+        return;
+    }
     if (f == BG_FAULT_CORRUPT) {
         bg_interlock_fault(&h->il, r); /* the role's own self-check latches a fault */
         return;
@@ -149,6 +180,9 @@ static void hb_tick(bg_sim *s)
     for (int r = 0; r < BG_ROLE_COUNT; r++)
         if (works(h, (bg_role)r))
             bg_interlock_beat(&h->il, (bg_role)r, s->tick);
+    if (h->denied && works(h, BG_ROLE_HW))
+        hw_denied(s);
+    h->denied = 0;
     if (works(h, BG_ROLE_HW))
         bg_hw_readback(&s->hw, s->tick, &h->rb);
     verify_tick(s);

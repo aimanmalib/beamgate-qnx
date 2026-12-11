@@ -55,7 +55,7 @@ static void send_role(launch_t *L, bg_role r, uint16_t type, int32_t code, int s
     if (coid < 0)
         return;
     bgq_msg m = {.type = type, .role = (uint16_t)(subject >= 0 ? subject : (int)r), .code = code,
-                 .tick = L->tick};
+                 .tick = L->tick, .rx = L->screen};
     static bgq_reply rep;
     bgq_timeout(L->cfg.send_timeout_usec);
     if (MsgSend(coid, &m, sizeof m, &rep, sizeof rep) == -1) {
@@ -114,6 +114,10 @@ void launch_role_died(launch_t *L, bg_role r)
 static void fault(launch_t *L, bg_fault f, bg_role r)
 {
     int dose = r == BG_ROLE_DOSE_A || r == BG_ROLE_DOSE_B;
+    if (f == BG_FAULT_FORGE) { /* the role itself tries to open the beam */
+        send_role(L, r, BGQ_FAULT, f, -1);
+        return;
+    }
     if (f == BG_FAULT_CORRUPT) { /* the role's own self-check fires */
         if (r == BG_ROLE_HW)
             hw_ctl(L, BGQ_HW_FAULT, f);

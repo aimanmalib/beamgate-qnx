@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Dose channel B's self-check fails during the beam.
+# beamgate: the latched fault stops the beam. Monolith: there is no
+# self-check and it counts on channel A only, so it goes on.
+name dose-b-corrupt
+end 120
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@12 key beam
+@24 fault corrupt dose-b
+expect legacy DELIVERED
+expect beamgate BLOCKED fault

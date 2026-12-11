@@ -61,13 +61,15 @@ static void beam_drop(bg_reason why)
 
 static int hw_open(resmgr_context_t *ctp, io_open_t *msg, RESMGR_HANDLE_T *handle, void *extra)
 {
+    int writer = ctp->info.pid == M.interlock ? BG_ROLE_INTERLOCK : -1;
     if (dev_of(handle) == DEV_BEAM && (msg->connect.ioflag & _IO_FLAG_WR) &&
-        ctp->info.pid != M.interlock) {
+        bg_rule_beam_writer(writer) != BG_R_OK) {
         bg_ev e;
         bgq_ev(&e, M.tick, "hw", "beam-open-denied");
         bg_ev_int(&e, "pid", (long)ctp->info.pid);
         bg_ev_str(&e, "errno", "EPERM");
         bgq_emit(&e);
+        bgq_block(M.tick, "hw", BG_R_NOT_INTERLOCK, -1);
         return EPERM;
     }
     return iofunc_open_default(ctp, msg, handle, extra);

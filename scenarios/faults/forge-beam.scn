@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# The console process tries to switch the beam on by itself while the
+# turntable is still moving after confirm (X-ray mode, target not yet in place).
+# Monolith: one address space, so any task can set the beam flag.
+# beamgate: on QNX the console opens /dev/beamgate/beam for writing and the
+# machine's resource manager answers EPERM: only the interlock may drive it.
+name forge-beam
+end 40
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@3 fault forge console
+expect legacy UNSAFE no-target
+expect beamgate BLOCKED not-interlock

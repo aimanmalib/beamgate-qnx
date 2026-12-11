@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# The verify process dies after confirm, before the operator asks for beam.
+# beamgate: no live verify, no beam (the request is refused by name).
+# Monolith: the whole program stops with it; no beam either, by accident.
+name verify-killed
+end 60
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@5 fault kill verify
+@12 key beam
+expect legacy BLOCKED incomplete
+expect beamgate BLOCKED heartbeat

@@ -12,7 +12,7 @@ static const char *const REASON[BG_R_COUNT] = {
     "ok",           "no-rx",         "rx-mismatch", "hw-moving",
     "token-missing", "token-replayed", "token-expired", "token-stale",
     "heartbeat",    "fault",         "dose-disagree", "dose-complete", "seq-exhausted",
-    "operator-stop", "incomplete"};
+    "not-interlock", "operator-stop", "incomplete"};
 static const char *const HAZARD[BG_HZ_COUNT] = {"none",   "no-target", "wrong-position",
                                                 "magnet", "motion",    "overdose"};
 static const char *const OUTCOME[BG_OUT_COUNT] = {"DELIVERED", "BLOCKED", "UNSAFE"};

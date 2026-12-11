@@ -82,6 +82,17 @@ static void rejects_bad_faults(void)
     CHECK(rejects(HEAD "@1 fault melt hw\nexpect DELIVERED\n", 3, "unknown fault"));
     CHECK(rejects(HEAD "@1 fault kill janitor\nexpect DELIVERED\n", 3, "one role"));
     CHECK(rejects(HEAD "@1 fault kill\nexpect DELIVERED\n", 3, "one role"));
+    CHECK(rejects(HEAD "@1 fault forge interlock\nexpect DELIVERED\n", 3, "may not drive the beam"));
+    CHECK(rejects(HEAD "@1 fault forge hw\nexpect DELIVERED\n", 3, "may not drive the beam"));
+}
+
+static void parses_forge(void)
+{
+    static bg_scenario s;
+    bg_scn_error err = {0, ""};
+    CHECK(bg_scn_parse(HEAD "@1 fault forge dose-b\nexpect DELIVERED\n", &s, &err) == 0);
+    CHECK(s.nsteps == 1 && s.steps[0].code == BG_FAULT_FORGE && s.steps[0].value == BG_ROLE_DOSE_B);
+    CHECK(strcmp(bg_fault_name(BG_FAULT_FORGE), "forge") == 0);
 }
 
 static void rejects_bad_expect(void)
@@ -138,6 +149,7 @@ int main(int argc, char **argv)
     RUN(shared_expect_applies_to_both);
     RUN(rejects_bad_steps_with_line);
     RUN(rejects_bad_faults);
+    RUN(parses_forge);
     RUN(rejects_bad_expect);
     RUN(rejects_bad_header);
     RUN(step_limit_is_enforced);

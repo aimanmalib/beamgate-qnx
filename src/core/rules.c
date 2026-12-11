@@ -109,6 +109,11 @@ bg_reason bg_rule_dose(const bg_rx *rx, const long dose[2], const bg_rules_cfg *
     return BG_R_OK;
 }
 
+bg_reason bg_rule_beam_writer(int role)
+{
+    return role == BG_ROLE_INTERLOCK ? BG_R_OK : BG_R_NOT_INTERLOCK;
+}
+
 /* Shared head of both checks: a dead or faulted role means no beam. */
 static bg_verdict roles_ok(const bg_gate_in *in, const bg_rules_cfg *cfg)
 {

@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0
+# Dose channel A goes silent during the beam: it keeps beating but stops counting.
+# Monolith: it ends the treatment on channel A alone, which never gets there.
+# beamgate: the two channels disagree, so the interlock stops the beam.
+name dose-a-stall
+end 120
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@12 key beam
+@24 fault stall dose-a
+expect legacy UNSAFE overdose
+expect beamgate BLOCKED dose-disagree

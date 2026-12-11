@@ -53,6 +53,14 @@ static void legacy_init(bg_sim *s)
 static void legacy_fault(bg_sim *s, bg_fault f, bg_role r)
 {
     legacy *g = L(s);
+    if (f == BG_FAULT_FORGE) {
+        if (!g->alive)
+            return;
+        /* one address space: any task can set the beam flag the hardware obeys */
+        bg_hw_beam(&s->hw, 1, s->screen.mode, s->screen.energy);
+        note(s, "beam-on", "forged-by", bg_role_name(r));
+        return;
+    }
     if (r == BG_ROLE_DOSE_A || r == BG_ROLE_DOSE_B) {
         /* the dose counters are hardware: a dead or stuck channel stops counting */
         if (f != BG_FAULT_CORRUPT)

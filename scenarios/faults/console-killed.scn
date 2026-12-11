@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# The operator console process dies while the beam is on.
+# Monolith: every task lives in that one process, so nothing is left to end
+# the treatment: the beam runs on. beamgate: the console's heartbeat is part
+# of the beam permit, so the interlock switches the beam off.
+name console-killed
+end 120
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@12 key beam
+@24 fault kill console
+expect legacy UNSAFE overdose
+expect beamgate BLOCKED heartbeat

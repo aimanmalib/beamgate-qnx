@@ -8,7 +8,7 @@
 #include "beamgate/scenario.h"
 
 static const char *const KEY[BG_KEY_COUNT] = {"mode", "energy", "dose", "confirm", "beam", "stop"};
-static const char *const FAULT[BG_FAULT_COUNT] = {"kill", "stall", "corrupt"};
+static const char *const FAULT[BG_FAULT_COUNT] = {"kill", "stall", "corrupt", "forge"};
 
 const char *bg_key_name(bg_key k) { return (k >= 0 && k < BG_KEY_COUNT) ? KEY[k] : NULL; }
 const char *bg_fault_name(bg_fault f) { return (f >= 0 && f < BG_FAULT_COUNT) ? FAULT[f] : NULL; }
@@ -86,6 +86,8 @@ static int parse_fault(char **w, int n, bg_step *st, bg_scn_error *err, int ln)
     int r = n == 4 ? bg_role_parse(w[3]) : -1;
     if (r < 0)
         return fail(err, ln, "fault needs one role", n > 3 ? w[3] : "(none)");
+    if (f == BG_FAULT_FORGE && (r == BG_ROLE_INTERLOCK || r == BG_ROLE_HW))
+        return fail(err, ln, "forge needs a role that may not drive the beam", w[3]);
     st->kind = BG_STEP_FAULT;
     st->code = f;
     st->value = r;

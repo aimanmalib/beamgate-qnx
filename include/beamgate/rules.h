@@ -65,6 +65,8 @@ bg_reason bg_rule_heartbeats(const long beat[BG_ROLE_COUNT], unsigned required, 
                              const bg_rules_cfg *cfg, int *role);
 bg_reason bg_rule_faults(unsigned faults, int *role);
 bg_reason bg_rule_dose(const bg_rx *rx, const long dose[2], const bg_rules_cfg *cfg);
+/* Who may open the beam for writing: the interlock only (role -1 = unknown process). */
+bg_reason bg_rule_beam_writer(int role);
 
 /* Beam-on request: every rule, fixed order, first failure wins. */
 bg_verdict bg_rules_permit(const bg_gate_in *in, const bg_rules_cfg *cfg);

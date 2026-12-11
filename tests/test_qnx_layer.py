@@ -76,7 +76,8 @@ class QnxMechanisms(unittest.TestCase):
         m = re.search(r"static int hw_open\(.*?\n}\n", hw, re.S)
         self.assertIsNotNone(m)
         body = m.group(0)
-        for need in ("DEV_BEAM", "_IO_FLAG_WR", "ctp->info.pid != M.interlock", "return EPERM;",
+        for need in ("DEV_BEAM", "_IO_FLAG_WR", "ctp->info.pid == M.interlock ? BG_ROLE_INTERLOCK : -1",
+                     "bg_rule_beam_writer(writer) != BG_R_OK", "BG_R_NOT_INTERLOCK", "return EPERM;",
                      "iofunc_open_default("):
             self.assertIn(need, body, need)
         # launch-only control and the dead-man on the interlock's connection

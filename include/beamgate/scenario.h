@@ -11,6 +11,8 @@
  *   @<tick> key energy <n> | dose <n>
  *   @<tick> key confirm | beam | stop
  *   @<tick> fault <kill|stall|corrupt> <role>
+ *   @<tick> fault forge <role>        role tries to switch the beam on itself
+ *                                     (console, verify, dose-a or dose-b)
  *   expect [legacy|beamgate] <DELIVERED | BLOCKED <reason> | UNSAFE <hazard>>
  * Steps are in non-decreasing tick order. At most one expect per design. */
 
@@ -18,7 +20,7 @@
 #define BG_SCN_MAX_BYTES 65536
 
 typedef enum { BG_KEY_MODE = 0, BG_KEY_ENERGY, BG_KEY_DOSE, BG_KEY_CONFIRM, BG_KEY_BEAM, BG_KEY_STOP, BG_KEY_COUNT } bg_key;
-typedef enum { BG_FAULT_KILL = 0, BG_FAULT_STALL, BG_FAULT_CORRUPT, BG_FAULT_COUNT } bg_fault;
+typedef enum { BG_FAULT_KILL = 0, BG_FAULT_STALL, BG_FAULT_CORRUPT, BG_FAULT_FORGE, BG_FAULT_COUNT } bg_fault;
 typedef enum { BG_STEP_KEY = 0, BG_STEP_FAULT } bg_step_kind;
 
 typedef struct {

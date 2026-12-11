@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0
+# The operator presses beam long after verify issued the setup token.
+# beamgate: a token is valid for token_ttl_ticks (config/rules.conf) only.
+# Monolith: no token exists; the old setup is used as it is.
+name token-expired
+end 160
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@60 key beam
+expect legacy DELIVERED
+expect beamgate BLOCKED token-expired

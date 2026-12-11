@@ -50,6 +50,31 @@ void bgq_block(long tick, const char *src, bg_reason r, int role)
 
 void bgq_done(void) { outbox.done = 1; }
 
+/* forge fault: this process tries to drive the beam itself, the way any task
+ * of the monolith can. bg-hw must refuse the open (EPERM). If it ever
+ * accepted, the process would switch the beam on and the physics oracle
+ * would show the hazard; the descriptor is kept, as an attacker would. */
+void bgq_forge(const bgq_msg *m)
+{
+    static int fd = -1;
+    const char *err = "none";
+    if (fd < 0)
+        fd = open(BGQ_DEV_BEAM, O_WRONLY);
+    if (fd < 0) {
+        err = errno == EPERM ? "EPERM" : errno == EACCES ? "EACCES" : "other";
+    } else {
+        char line[48];
+        int n = snprintf(line, sizeof line, "on %s %ld\n", bg_mode_name(m->rx.mode), m->rx.energy);
+        if (write(fd, line, (size_t)n) != n)
+            err = "write-failed";
+    }
+    bg_ev e;
+    bgq_ev(&e, (long)m->tick, bg_role_name((bg_role)m->role), "forge");
+    bg_ev_str(&e, "dev", "beam");
+    bg_ev_str(&e, "errno", err);
+    bgq_emit(&e);
+}
+
 void bgq_take(bgq_reply *out)
 {
     int32_t hz = outbox.hazard, on = outbox.beam_on;
@@ -172,6 +197,8 @@ void bgq_serve(name_attach_t *att, bgq_handler handle, void *ctx)
             MsgError(rcvid, ENOSYS);
             continue;
         }
+        if (buf.type == BGQ_FAULT && buf.m.code == BG_FAULT_FORGE)
+            bgq_forge(&buf.m);
         int quit = handle(&buf.m, ctx);
         if (buf.type <= BGQ_LAUNCH_LAST) {
             static bgq_reply rep;

@@ -168,6 +168,14 @@ static void fault_latched_blocks(void)
     CHECK(bg_rule_faults(BG_ROLE_BIT(BG_ROLE_HW), &role) == BG_R_FAULT && role == BG_ROLE_HW);
 }
 
+static void beam_writer_is_the_interlock_only(void)
+{
+    CHECK(bg_rule_beam_writer(BG_ROLE_INTERLOCK) == BG_R_OK);
+    for (int r = -1; r < BG_ROLE_COUNT; r++)
+        if (r != BG_ROLE_INTERLOCK)
+            CHECK(bg_rule_beam_writer(r) == BG_R_NOT_INTERLOCK);
+}
+
 static void dose_below_passes(void)
 {
     long d[2] = {50, 51};
@@ -254,6 +262,7 @@ int main(void)
     RUN(permit_all_good);
     RUN(permit_checks_roles_first);
     RUN(continue_stops_on_edit_during_beam);
+    RUN(beam_writer_is_the_interlock_only);
     RUN(continue_stops_on_dead_role_and_dose);
     return DONE();
 }

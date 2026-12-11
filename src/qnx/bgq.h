@@ -31,7 +31,7 @@ enum {
     BGQ_BEAT,               /* every role: send your heartbeat to the interlock */
     BGQ_WORK,               /* verify, interlock: do this tick's job */
     BGQ_REQUEST,            /* console: send a pending beam request */
-    BGQ_FAULT,              /* code = bg_fault: corrupt latches, stall hangs */
+    BGQ_FAULT,              /* code = bg_fault: corrupt latches, stall hangs, forge opens the beam */
     BGQ_DOWN,               /* interlock: role `role` died */
     BGQ_QUIT,               /* end of run */
     /* role to role, answered with an int32 status */
@@ -86,6 +86,8 @@ void bgq_ev(bg_ev *e, long tick, const char *src, const char *kind);
 void bgq_emit(bg_ev *e);
 void bgq_block(long tick, const char *src, bg_reason r, int role);
 void bgq_done(void);
+/* forge fault: try to open the beam for writing and report what happened. */
+void bgq_forge(const bgq_msg *m);
 void bgq_take(bgq_reply *out); /* copies the outbox into out and empties it */
 /* hw only: physics state carried by every answer (a level, not an event). */
 void bgq_hw_state(int32_t hazard, int64_t hazard_tick, int64_t true_dose, int32_t beam_on);

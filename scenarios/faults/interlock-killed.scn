@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# The interlock process itself dies while the beam is on.
+# beamgate: on QNX its open beam descriptor closes and the machine drops the
+# beam at once; on the host the machine's dead-man watchdog does the same.
+# Monolith: the interlock is a task in the one process that just died.
+name interlock-killed
+end 120
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@12 key beam
+@24 fault kill interlock
+expect legacy UNSAFE overdose
+expect beamgate BLOCKED heartbeat
