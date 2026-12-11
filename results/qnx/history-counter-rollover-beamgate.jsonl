@@ -1,0 +1,10 @@
+{"tick":0,"src":"run","ev":"header","uname":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","sha":"455177a82b88","scenario":"counter-rollover","design":"beamgate","command":"sudo -n build/qnx/bg-launch -c config scenarios/history/counter-rollover.scn"}
+{"tick":0,"src":"replay","ev":"start","design":"beamgate","scenario":"counter-rollover","end":300,"host":"qnx"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"mode","value":"X"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"energy","value":25}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"dose","value":200}
+{"tick":250,"src":"operator","ev":"key","design":"beamgate","key":"confirm"}
+{"tick":255,"src":"operator","ev":"key","design":"beamgate","key":"beam"}
+{"tick":255,"src":"interlock","ev":"block","design":"beamgate","reason":"hw-moving"}
+{"tick":259,"src":"verify","ev":"token","design":"beamgate","seq":1,"mode":"X","energy":25}
+{"tick":300,"src":"replay","ev":"outcome","design":"beamgate","scenario":"counter-rollover","outcome":"BLOCKED","reason":"hw-moving","true_dose":0,"expect":"met"}

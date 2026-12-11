@@ -1,0 +1,11 @@
+{"tick":0,"src":"run","ev":"header","uname":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","sha":"455177a82b88","scenario":"normal-e","design":"legacy","command":"build/qnx/bin/bg-replay --design legacy --config config scenarios/history/normal-e.scn"}
+{"tick":0,"src":"replay","ev":"start","design":"legacy","scenario":"normal-e","end":120}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"mode","value":"E"}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"energy","value":10}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"dose","value":100}
+{"tick":1,"src":"operator","ev":"key","design":"legacy","key":"confirm"}
+{"tick":1,"src":"legacy","ev":"setup-copied","design":"legacy","mode":"E"}
+{"tick":12,"src":"operator","ev":"key","design":"legacy","key":"beam"}
+{"tick":12,"src":"legacy","ev":"beam-on","design":"legacy","mode":"E","energy":10}
+{"tick":62,"src":"legacy","ev":"beam-off","design":"legacy","reason":"dose-complete"}
+{"tick":120,"src":"replay","ev":"outcome","design":"legacy","scenario":"normal-e","outcome":"DELIVERED","true_dose":100,"expect":"met"}

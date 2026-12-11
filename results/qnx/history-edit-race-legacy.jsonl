@@ -1,0 +1,13 @@
+{"tick":0,"src":"run","ev":"header","uname":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","sha":"455177a82b88","scenario":"edit-race","design":"legacy","command":"build/qnx/bin/bg-replay --design legacy --config config scenarios/history/edit-race.scn"}
+{"tick":0,"src":"replay","ev":"start","design":"legacy","scenario":"edit-race","end":160}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"mode","value":"X"}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"energy","value":25}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"dose","value":200}
+{"tick":1,"src":"operator","ev":"key","design":"legacy","key":"confirm"}
+{"tick":1,"src":"legacy","ev":"setup-copied","design":"legacy","mode":"X"}
+{"tick":12,"src":"operator","ev":"key","design":"legacy","key":"mode","value":"E"}
+{"tick":20,"src":"operator","ev":"key","design":"legacy","key":"beam"}
+{"tick":20,"src":"legacy","ev":"beam-on","design":"legacy","mode":"X","energy":25}
+{"tick":20,"src":"physics","ev":"hazard","design":"legacy","hazard":"no-target","beam_mode":"X","turntable":"electron-scan","magnet":25,"true_dose":400}
+{"tick":21,"src":"legacy","ev":"beam-off","design":"legacy","reason":"dose-complete"}
+{"tick":160,"src":"replay","ev":"outcome","design":"legacy","scenario":"edit-race","outcome":"UNSAFE","hazard":"no-target","true_dose":400,"expect":"met"}

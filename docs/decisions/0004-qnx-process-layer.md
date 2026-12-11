@@ -1,6 +1,6 @@
 # 0004 — The QNX process layer
 
-Status: accepted (not yet built on the target; the first native build and run follow)
+Status: accepted (built and run on the target: see 0005)
 
 ## Context
 

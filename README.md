@@ -66,6 +66,14 @@ make qnx                       # core, bg-replay and the six processes in build/
 sudo -n build/qnx/bg-launch scenarios/history/edit-race.scn
 ```
 
+From a Linux machine that reaches the target over SSH (host alias `qnx-target`, or set `BEAMGATE_HOST` and `BEAMGATE_SSH_CONFIG`):
+
+```sh
+scripts/qnx-sync.sh            # send the committed tree (git archive HEAD) to ~/beamgate on the target
+scripts/qnx-build.sh           # make qnx, natively on the target
+scripts/qnx-run.sh scenarios/history/*.scn   # both designs on QNX; logs land in results/qnx/
+```
+
 The QNX process layer in `src/qnx/` is wrapped in `#if defined(__QNX__)`, so a host build compiles it to an empty unit. The host gate still compiles every file of it with `-fsyntax-only` against a small declaration shim in `tests/qnx_shim/`. That catches my own C mistakes. Agreement with the real QNX API is checked only by the native build on the target.
 
 ## QNX connection
@@ -81,7 +89,7 @@ beamgate is designed around QNX features, not just compiled for QNX. Each role i
 | `bg-dose` | `src/qnx/bg_dose.c` | One process per dose channel. |
 | `bg-launch` | `src/qnx/bg_launch.c`, `src/qnx/launch_run.c` | Started with `sudo`. It allows only the `pathspace` ability to non-root processes with `procmgr_ability`, locks it, drops to the calling user and starts the roles. A `timer_create` pulse paces the simulation ticks. Each tick it walks the roles with synchronous messages, and `TimerTimeout` bounds every send. It reports a dead role to the interlock and follows the restart policy in `config/roles.conf`. |
 
-The role logic is shared with the host harness (`src/core/roles.c`), so a QNX run and a host run make the same decisions through the same rules in `src/core/rules.c`. `docs/decisions/0004-qnx-process-layer.md` records the process map, the message order and why `sudo` is needed. The target is QNX 8.0 on x86_64 in QEMU, built natively with clang. This layer has not run on the target yet. Results from real runs will go in `results/qnx/`.
+The role logic is shared with the host harness (`src/core/roles.c`), so a QNX run and a host run make the same decisions through the same rules in `src/core/rules.c`. `docs/decisions/0004-qnx-process-layer.md` records the process map, the message order and why `sudo` is needed. The target is QNX 8.0 on x86_64 in QEMU, built natively with clang. The four history scenarios have run on the target, each on both designs: [`results/qnx/RUN.md`](results/qnx/RUN.md) lists the 8 runs, and each `results/qnx/history-*.jsonl` file starts with the target's `uname -a` and the repo commit. On QNX the six processes produce the same event stream, line for line, as the host harness, and the monolith built on QNX matches the monolith built on Linux. `tests/test_qnx_results.py` checks this on every host test run. `docs/decisions/0005-runs-on-the-target.md` records how runs are made.
 
 ## Status
 
@@ -99,9 +107,10 @@ What exists today:
 - The QNX process layer in `src/qnx/` (see QNX connection), with supervision values in `config/roles.conf`.
 - `bg-replay` and four scenarios in `scenarios/history/`: `edit-race`, `counter-rollover`, and two normal treatments. On the host, the monolith gives an unsafe beam on the first two and beamgate blocks both with a named rule; both deliver the normal treatments.
 - Sabotage tests: the host gate builds a broken copy (rules removed, or the counter bug fixed) and checks that the scenarios notice.
+- Runs on a real QNX 8.0 target (x86_64, QEMU): the four history scenarios on both designs, with the same outcomes as on the host (`results/qnx/RUN.md`). `scripts/qnx-sync.sh`, `qnx-build.sh` and `qnx-run.sh` make the runs.
 - Decision records in [`docs/decisions/`](docs/decisions/).
 
-What comes next, in order: runs on a real QNX 8.0 target, fault injection, the adversary, and a replay dashboard.
+What comes next, in order: fault injection on QNX, the adversary, and a replay dashboard.
 
 ## Tests
 
@@ -117,7 +126,7 @@ What comes next, in order: runs on a real QNX 8.0 target, fault injection, the a
 
 - This is a teaching simulator. There is no real hardware, no real dose physics and no clinical meaning in any number it prints.
 - It shows that a design refuses specific failure classes in specific scenarios. It does not prove a system safe.
-- QNX results will come from one QEMU target. CI runs host tests only, because no QNX software runs in CI.
+- QNX results come from one QEMU target. CI runs host tests only, because no QNX software runs in CI.
 - No timing, latency or jitter figures, by design (see Design rules).
 
 ## Bahasa Melayu
