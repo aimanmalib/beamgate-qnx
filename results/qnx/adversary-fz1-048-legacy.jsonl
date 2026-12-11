@@ -1,0 +1,10 @@
+{"tick":0,"src":"run","ev":"header","uname":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","sha":"7e05f1eece46","scenario":"fz1-048","design":"legacy","command":"build/qnx/bin/bg-replay --design legacy --config config scenarios/generated/fuzz/fz1-048.scn"}
+{"tick":0,"src":"replay","ev":"start","design":"legacy","scenario":"fz1-048","end":179}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"mode","value":"E"}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"energy","value":9}
+{"tick":0,"src":"operator","ev":"key","design":"legacy","key":"dose","value":100}
+{"tick":11,"src":"operator","ev":"key","design":"legacy","key":"confirm"}
+{"tick":11,"src":"legacy","ev":"setup-copied","design":"legacy","mode":"E"}
+{"tick":19,"src":"operator","ev":"key","design":"legacy","key":"beam"}
+{"tick":19,"src":"legacy","ev":"block","design":"legacy","reason":"rx-mismatch"}
+{"tick":179,"src":"replay","ev":"outcome","design":"legacy","scenario":"fz1-048","outcome":"BLOCKED","reason":"rx-mismatch","true_dose":0,"expect":"met"}

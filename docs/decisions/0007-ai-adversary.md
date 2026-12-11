@@ -1,6 +1,6 @@
 # 0007 — The AI adversary
 
-Status: accepted (host report: `results/adversary/REPORT.md`)
+Status: accepted (host report: `results/adversary/REPORT.md`; QNX run: `results/qnx/RUN-adversary.md`)
 
 ## Context
 
@@ -18,5 +18,6 @@ Hand-written scenarios only test the failures I thought of. An adversary should 
 ## Consequences
 
 - With seed 1 and 64 scenarios: the monolith gives an unsafe beam in 14, beamgate in 0 (`results/adversary/REPORT.md`). In 2 of those 14, beamgate delivered the prescribed dose safely; in the other 12 it blocked with a named reason.
+- The same 64 scenarios ran on QNX 8.0 (`scripts/qnx-run.sh --tag adversary`): beamgate as six processes, the monolith as `bg-replay` built on the target. Same outcomes as the host: monolith unsafe in 14, beamgate in 0, no processes left behind. One reason differs. In `fz1-037` dose channel B is killed during the beam. On QNX `bg-launch` tells the interlock at once, so it blocks on `heartbeat` for `dose-b`. The host build first sees the two dose channels disagree and blocks on `dose-disagree`. Both block the beam. `tests/test_qnx_adversary.py` allows exactly this difference (a killed role, `heartbeat`, beamgate only) and lists the scenarios where it happens.
 - A core change that alters an outcome turns `tests/test_adversary.py` red until the corpus and report are regenerated, and the change is visible in the diff of the `expect` lines.
 - The fuzzer only knows the scenario grammar. Bugs outside that grammar (for example, timing inside a QNX process) are not searched.

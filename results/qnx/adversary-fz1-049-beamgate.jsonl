@@ -1,0 +1,11 @@
+{"tick":0,"src":"run","ev":"header","uname":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","sha":"7e05f1eece46","scenario":"fz1-049","design":"beamgate","command":"sudo -n build/qnx/bg-launch -c config scenarios/generated/fuzz/fz1-049.scn"}
+{"tick":0,"src":"replay","ev":"start","design":"beamgate","scenario":"fz1-049","end":201,"host":"qnx"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"mode","value":"X"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"energy","value":20}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"dose","value":150}
+{"tick":18,"src":"operator","ev":"key","design":"beamgate","key":"confirm"}
+{"tick":27,"src":"verify","ev":"token","design":"beamgate","seq":1,"mode":"X","energy":20}
+{"tick":41,"src":"operator","ev":"key","design":"beamgate","key":"beam"}
+{"tick":41,"src":"interlock","ev":"beam-on","design":"beamgate","mode":"X","energy":20,"token":1}
+{"tick":79,"src":"interlock","ev":"beam-off","design":"beamgate","reason":"dose-complete"}
+{"tick":201,"src":"replay","ev":"outcome","design":"beamgate","scenario":"fz1-049","outcome":"DELIVERED","true_dose":152,"expect":"met"}

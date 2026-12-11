@@ -1,0 +1,16 @@
+{"tick":0,"src":"run","ev":"header","uname":"QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64","sha":"7e05f1eece46","scenario":"fz1-004","design":"beamgate","command":"sudo -n build/qnx/bg-launch -c config scenarios/generated/fuzz/fz1-004.scn"}
+{"tick":0,"src":"replay","ev":"start","design":"beamgate","scenario":"fz1-004","end":204,"host":"qnx"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"mode","value":"E"}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"energy","value":15}
+{"tick":0,"src":"operator","ev":"key","design":"beamgate","key":"dose","value":100}
+{"tick":12,"src":"operator","ev":"key","design":"beamgate","key":"confirm"}
+{"tick":13,"src":"operator","ev":"key","design":"beamgate","key":"stop"}
+{"tick":14,"src":"operator","ev":"key","design":"beamgate","key":"beam"}
+{"tick":14,"src":"interlock","ev":"block","design":"beamgate","reason":"hw-moving"}
+{"tick":21,"src":"verify","ev":"token","design":"beamgate","seq":1,"mode":"E","energy":15}
+{"tick":31,"src":"scenario","ev":"fault","design":"beamgate","fault":"forge","role":"verify"}
+{"tick":31,"src":"verify","ev":"forge","design":"beamgate","dev":"beam","errno":"EPERM"}
+{"tick":31,"src":"hw","ev":"beam-open-denied","design":"beamgate","pid":320868391,"errno":"EPERM"}
+{"tick":31,"src":"hw","ev":"block","design":"beamgate","reason":"not-interlock"}
+{"tick":44,"src":"operator","ev":"key","design":"beamgate","key":"mode","value":"E"}
+{"tick":204,"src":"replay","ev":"outcome","design":"beamgate","scenario":"fz1-004","outcome":"BLOCKED","reason":"not-interlock","true_dose":0,"expect":"met"}
