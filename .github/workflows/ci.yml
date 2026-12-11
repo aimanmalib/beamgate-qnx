@@ -1,0 +1,22 @@
+name: ci
+
+# Host-side tests only. No QNX software runs in CI: the portable core is built and tested
+# with the host compiler; the QNX process layer is built on a developer's own QNX target.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Quality gate
+        run: bash scripts/gerbang-ujian.sh
