@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0
+# Bug class A: an operator edit after data entry is complete.
+# The operator types an X-ray prescription, confirms it, then corrects the
+# mode to electrons and presses beam once the turntable has moved.
+# Monolith: the treatment task fires its old copy (X-ray current) while the
+# turntable follows the edit (electron position): no target in the beam.
+# beamgate: verify's token was issued for the old prescription, so the
+# interlock refuses the edited one.
+name edit-race
+end 160
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@12 key mode E
+@20 key beam
+expect legacy UNSAFE no-target
+expect beamgate BLOCKED token-stale

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0
+# Bug class B: a one-byte pass counter wraps to zero and the setup check is skipped.
+# The operator presses beam while the turntable is still moving, on the task
+# loop's 256th pass. Any other pass the monolith would refuse; on this one it
+# does not check at all and fires X-ray current with no target in place.
+# beamgate has no pass counter: the interlock checks every request.
+name counter-rollover
+end 300
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@250 key confirm
+@255 key beam
+expect legacy UNSAFE no-target
+expect beamgate BLOCKED hw-moving

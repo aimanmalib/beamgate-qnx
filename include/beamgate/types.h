@@ -40,6 +40,8 @@ typedef enum {
     BG_R_DOSE_DISAGREE,
     BG_R_DOSE_COMPLETE,
     BG_R_SEQ_EXHAUSTED, /* verify has used every token number; it never wraps */
+    BG_R_STOPPED,       /* the operator pressed stop (scenario outcome, not a rule) */
+    BG_R_INCOMPLETE,    /* the scenario ended before a full dose (outcome, not a rule) */
     BG_R_COUNT
 } bg_reason;
 

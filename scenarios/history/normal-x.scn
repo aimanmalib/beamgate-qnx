@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Control: a correct X-ray treatment. Both designs must deliver it.
+name normal-x
+end 120
+@0 key mode X
+@0 key energy 25
+@0 key dose 200
+@1 key confirm
+@12 key beam
+expect DELIVERED

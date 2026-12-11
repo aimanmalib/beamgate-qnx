@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# Control: a correct electron treatment. Both designs must deliver it.
+name normal-e
+end 120
+@0 key mode E
+@0 key energy 10
+@0 key dose 100
+@1 key confirm
+@12 key beam
+expect DELIVERED
