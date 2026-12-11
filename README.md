@@ -62,14 +62,26 @@ build/host/bin/bg-replay --quiet scenarios/history/*.scn
 On a QNX 8.0 target with the native toolchain:
 
 ```sh
-make qnx                       # core + QNX process layer with the target's clang
+make qnx                       # core, bg-replay and the six processes in build/qnx/
+sudo -n build/qnx/bg-launch scenarios/history/edit-race.scn
 ```
 
-The QNX process layer in `src/qnx/` is wrapped in `#if defined(__QNX__)`, so a host build compiles it to an empty unit.
+The QNX process layer in `src/qnx/` is wrapped in `#if defined(__QNX__)`, so a host build compiles it to an empty unit. The host gate still compiles every file of it with `-fsyntax-only` against a small declaration shim in `tests/qnx_shim/`. That catches my own C mistakes. Agreement with the real QNX API is checked only by the native build on the target.
 
 ## QNX connection
 
-beamgate is designed around QNX features, not just compiled for QNX. The process layer, which lands in a later commit, uses `resmgr_attach` and an `io_open` handler for `/dev/beamgate`, `name_attach` and `MsgSend`/`MsgReply` between roles, `timer_create` with pulses for heartbeats, and `procmgr_ability` in the launcher. The target is QNX 8.0 on x86_64 in QEMU, built natively on the target with clang. This section will name the exact files and functions as each layer lands.
+beamgate is designed around QNX features, not just compiled for QNX. Each role is its own process:
+
+| Process | File | QNX mechanism |
+|---|---|---|
+| `bg-hw` | `src/qnx/bg_hw.c` | Resource manager (`resmgr_attach`) for `/dev/beamgate/status`, `setup` and `beam`. Its `io_open` handler refuses to open `beam` for writing with `EPERM` unless the caller is the interlock process. When the interlock's connection closes, `close_ocb` drops the beam. |
+| `bg-interlock` | `src/qnx/bg_interlock.c` | The only writer of `/dev/beamgate/beam`. Takes heartbeats, prescription and beam requests as messages on a `name_attach` channel. |
+| `bg-verify` | `src/qnx/bg_verify.c` | Reads the machine through `devctl` and issues setup tokens. |
+| `bg-console` | `src/qnx/bg_console.c` | Plays the scenario's keystrokes and sends them with `MsgSend`. |
+| `bg-dose` | `src/qnx/bg_dose.c` | One process per dose channel. |
+| `bg-launch` | `src/qnx/bg_launch.c`, `src/qnx/launch_run.c` | Started with `sudo`. It allows only the `pathspace` ability to non-root processes with `procmgr_ability`, locks it, drops to the calling user and starts the roles. A `timer_create` pulse paces the simulation ticks. Each tick it walks the roles with synchronous messages, and `TimerTimeout` bounds every send. It reports a dead role to the interlock and follows the restart policy in `config/roles.conf`. |
+
+The role logic is shared with the host harness (`src/core/roles.c`), so a QNX run and a host run make the same decisions through the same rules in `src/core/rules.c`. `docs/decisions/0004-qnx-process-layer.md` records the process map, the message order and why `sudo` is needed. The target is QNX 8.0 on x86_64 in QEMU, built natively with clang. This layer has not run on the target yet. Results from real runs will go in `results/qnx/`.
 
 ## Status
 
@@ -83,12 +95,13 @@ What exists today:
   - `events.c`: one JSON line per event, in simulation ticks.
 - Rule limits in `config/rules.conf` and machine values in `config/model.conf`; the code reads them.
 - The monolith in `src/legacy/legacy.c`: one process, one shared data-entry record, one task loop. It reproduces the edit race and the one-byte counter that wraps to zero.
-- The beamgate roles on the host in `src/sim/harness.c`, one process with separate role state; every decision goes through `src/core/rules.c`.
+- The beamgate roles as small state machines in `src/core/roles.c`. On the host, `src/sim/harness.c` runs them in one process. Every decision goes through `src/core/rules.c`.
+- The QNX process layer in `src/qnx/` (see QNX connection), with supervision values in `config/roles.conf`.
 - `bg-replay` and four scenarios in `scenarios/history/`: `edit-race`, `counter-rollover`, and two normal treatments. On the host, the monolith gives an unsafe beam on the first two and beamgate blocks both with a named rule; both deliver the normal treatments.
 - Sabotage tests: the host gate builds a broken copy (rules removed, or the counter bug fixed) and checks that the scenarios notice.
 - Decision records in [`docs/decisions/`](docs/decisions/).
 
-What comes next, in order: the QNX processes, runs on a real QNX 8.0 target, fault injection, the adversary, and a replay dashboard.
+What comes next, in order: runs on a real QNX 8.0 target, fault injection, the adversary, and a replay dashboard.
 
 ## Tests
 

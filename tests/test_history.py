@@ -207,7 +207,8 @@ class DesignBoundaries(unittest.TestCase):
         self.assertIsNone(re.search(r"\bbg_(rule|rules|token)_\w+\(", text))
 
     def test_harness_decides_only_through_core_rules(self):
-        text = (ROOT / "src/sim/harness.c").read_text(encoding="utf-8")
+        # the harness and the shared role machines (src/core/roles.c) together
+        text = "".join((ROOT / p).read_text(encoding="utf-8") for p in ("src/sim/harness.c", "src/core/roles.c"))
         for call in ("bg_rules_permit(", "bg_rules_continue(", "bg_token_issue(", "bg_rule_heartbeats("):
             self.assertIn(call, text)
         # no prescription or readback comparison of its own
