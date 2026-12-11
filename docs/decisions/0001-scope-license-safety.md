@@ -16,6 +16,8 @@ beamgate-qnx is a teaching simulator. It shows how process isolation, message pa
 6. **Safety wording.** "Educational simulation — not a medical device" appears in the README, the UI, the video and the submission text. No claims of clinical safety, standard compliance or production readiness. Historical product and manufacturer names do not appear in the UI, video or screenshots; the README cites the report title only.
 7. **CI.** GitHub Actions runs host tests only. No QNX software, headers or images are installed in CI or any cloud service.
 
+8. **README media.** Images in `docs/media/` are either hand-drawn SVG diagrams of the two designs or real terminal output drawn by `tools/term_svg.py` (regenerate with `scripts/media.sh`). Generated images keep no timing figures. They are replaced by target runs and dashboard captures as those land.
+
 ## Consequences
 
 - Host CI can verify the core logic on every push; target behaviour is shown by committed, script-generated logs from a QNX 8.0 target.

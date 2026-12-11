@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="396" viewBox="0 0 640 396" role="img" aria-label="host tests (Linux, gcc, C11)">
+<rect width="640" height="396" rx="10" fill="#0b1620"/>
+<rect width="640" height="32" rx="10" fill="#12222e"/>
+<rect y="22" width="640" height="10" fill="#12222e"/>
+<text x="18" y="21" fill="#8fa3b3" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13">host tests (Linux, gcc, C11)</text>
+<text x="18" y="58" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">$ python3 -m unittest discover -s tests -t . -v</text>
+<text x="18" y="78" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_c_smoke_test_passes ... ok</text>
+<text x="18" y="98" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_core_library_built ... ok</text>
+<text x="18" y="118" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_make_host_succeeds ... ok</text>
+<text x="18" y="138" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_core_has_no_wall_clock ... ok</text>
+<text x="18" y="158" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_files_stay_under_400_lines ... ok</text>
+<text x="18" y="178" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_qnx_layer_is_guarded ... ok</text>
+<text x="18" y="198" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_spdx_header_on_every_source ... ok</text>
+<text x="18" y="218" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_colours_follow_outcome_words ... ok</text>
+<text x="18" y="238" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_committed_media_are_well_formed ... ok</text>
+<text x="18" y="258" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">test_output_is_well_formed_and_escaped ... ok</text>
+<text x="18" y="278" fill="#e9eef2" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14"></text>
+<text x="18" y="298" fill="#e9eef2" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">----------------------------------------------------------------------</text>
+<text x="18" y="318" fill="#e9eef2" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">Ran 10 tests</text>
+<text x="18" y="338" fill="#e9eef2" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14"></text>
+<text x="18" y="358" fill="#2ec4b6" xml:space="preserve" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="14">OK</text>
+</svg>

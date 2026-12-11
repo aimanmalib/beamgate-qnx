@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="beamgate logo">
+  <rect width="128" height="128" rx="28" fill="#0b1620"/>
+  <!-- beam enters from the left and stops at a closed gate -->
+  <rect x="14" y="60" width="44" height="8" rx="4" fill="#2ec4b6"/>
+  <rect x="58" y="58" width="6" height="12" rx="2" fill="#2ec4b6" opacity="0.45"/>
+  <!-- gate: two posts and a bar -->
+  <rect x="68" y="24" width="12" height="80" rx="4" fill="#e9eef2"/>
+  <rect x="98" y="24" width="12" height="80" rx="4" fill="#e9eef2"/>
+  <rect x="80" y="52" width="18" height="24" rx="3" fill="#e5484d"/>
+</svg>

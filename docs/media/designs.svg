@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450" role="img" aria-label="Two designs side by side. Left: the monolith, one process where console, setup check, beam control and dose counting share one setup record. Right: beamgate, separate QNX processes; only bg-interlock may open /dev/beamgate/beam, and it needs a valid setup token, fresh heartbeats and two dose channels.">
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; fill: #e9eef2; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+    .h { font-size: 17px; font-weight: 600; }
+    .m { fill: #8fa3b3; font-size: 13px; }
+    .box { fill: #12222e; stroke: #2a3d4c; stroke-width: 1.5; }
+    .ok { stroke: #2ec4b6; }
+    .bad { stroke: #e5484d; }
+    .ln { stroke: #8fa3b3; stroke-width: 1.5; fill: none; }
+    .lnok { stroke: #2ec4b6; stroke-width: 2.5; fill: none; }
+    .lnbad { stroke: #e5484d; stroke-width: 2; fill: none; stroke-dasharray: 5 4; }
+  </style>
+  <rect width="900" height="450" rx="14" fill="#0b1620"/>
+
+  <!-- monolith -->
+  <text x="30" y="40" class="h">monolith</text>
+  <text x="30" y="60" class="m">one process, one shared setup record</text>
+  <rect x="30" y="78" width="370" height="300" rx="12" class="box bad"/>
+  <rect x="54" y="102" width="150" height="40" rx="8" class="box"/><text x="70" y="127" class="mono">console task</text>
+  <rect x="226" y="102" width="150" height="40" rx="8" class="box"/><text x="242" y="127" class="mono">setup check</text>
+  <rect x="54" y="300" width="150" height="40" rx="8" class="box"/><text x="70" y="325" class="mono">beam control</text>
+  <rect x="226" y="300" width="150" height="40" rx="8" class="box"/><text x="242" y="325" class="mono">dose count</text>
+  <rect x="110" y="196" width="210" height="52" rx="8" fill="#2a1418" stroke="#e5484d" stroke-width="1.5"/>
+  <text x="128" y="218" class="mono">shared setup record</text>
+  <text x="128" y="238" class="m">mode · energy · flags</text>
+  <path d="M129 142 L170 196 M301 142 L260 196 M129 300 L170 248 M301 300 L260 248" class="ln"/>
+  <text x="30" y="406" class="m">An edit can land after the check.</text><text x="30" y="426" class="m">A byte counter can wrap to zero and skip it.</text>
+
+  <!-- beamgate -->
+  <text x="470" y="40" class="h">beamgate</text>
+  <text x="470" y="60" class="m">separate QNX processes, message passing</text>
+  <rect x="470" y="78" width="400" height="44" rx="10" class="box"/>
+  <text x="488" y="105" class="mono">bg-launch</text><text x="580" y="105" class="m">starts, locks abilities, watches</text>
+  <rect x="470" y="146" width="120" height="40" rx="8" class="box"/><text x="484" y="171" class="mono">bg-console</text>
+  <rect x="610" y="146" width="120" height="40" rx="8" class="box"/><text x="628" y="171" class="mono">bg-verify</text>
+  <rect x="750" y="146" width="120" height="40" rx="8" class="box"/><text x="764" y="171" class="mono">bg-dose A</text>
+  <rect x="750" y="206" width="120" height="40" rx="8" class="box"/><text x="764" y="231" class="mono">bg-dose B</text>
+  <rect x="580" y="236" width="150" height="48" rx="8" class="box ok"/><text x="598" y="265" class="mono">bg-interlock</text>
+  <rect x="540" y="320" width="230" height="48" rx="8" class="box"/>
+  <text x="556" y="341" class="mono">bg-hw  /dev/beamgate</text><text x="556" y="359" class="m">status · setup · beam</text>
+  <path d="M590 166 L610 166" class="ln"/>
+  <path d="M670 186 L665 236" class="ln"/>
+  <path d="M750 166 L730 250 M750 226 L730 258" class="ln"/>
+  <path d="M655 284 L655 320" class="lnok"/>
+  <path d="M520 186 L520 344 L540 344" class="lnbad"/>
+  <text x="472" y="300" class="m">EPERM</text>
+  <text x="470" y="406" class="m">Only bg-interlock may open beam for writing:</text><text x="470" y="426" class="m">valid token, fresh heartbeats, two dose channels.</text>
+</svg>

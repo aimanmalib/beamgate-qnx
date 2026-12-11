@@ -1,39 +1,103 @@
-# beamgate-qnx
+<p align="center"><img src="docs/media/logo.svg" width="112" height="112" alt="beamgate logo"></p>
 
-**Educational simulation — not a medical device.** Nothing here is fit for clinical use, and nothing here claims compliance with any standard.
+<h1 align="center">beamgate-qnx</h1>
 
-beamgate-qnx is a radiation-therapy machine interlock simulator for QNX 8.0. It runs the same operator scenarios on two software designs:
+<p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-0b1620" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/language-C11-0b1620" alt="Language: C11"> <img src="https://img.shields.io/badge/target-QNX%208.0-2ec4b6" alt="Target: QNX 8.0"></p>
 
-- **monolith**: one process, shared state. I wrote it from the published accident report to reproduce two historical bug classes (an operator edit racing the setup check, and a counter overflow that skips the check).
-- **beamgate**: separate QNX processes that talk by message passing. Only the interlock process may switch the beam on, through a resource manager at `/dev/beamgate`. Any dead process or silent heartbeat means beam off.
+<p align="center"><b>A radiotherapy interlock lesson you can run: the same keystrokes, two designs</b> · <i>pelajaran interlock radioterapi yang boleh dijalankan, atas QNX 8.0</i><br>
+<a href="#see-it-run">Host demo</a> · <a href="#run-it">Run it</a> · <a href="#qnx-connection">QNX connection</a> · <a href="#limits">Limits</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
-An "AI adversary" generates new operator sequences to try to cause an unsafe dose on both designs.
+**Educational simulation, not a medical device.** Nothing here is fit for clinical use, and nothing here claims compliance with any standard.
 
-## Status
+One set of scenarios, 2 designs on the same QNX 8.0 target, and exactly 1 process that may switch the beam on.
 
-Work in progress. The build skeleton and host tests exist; the safety core, the monolith, the QNX processes and the adversary land in later commits.
+<p align="center"><img src="docs/media/designs.svg" width="860" alt="Left: the monolith, one process where every task shares one setup record. Right: beamgate, separate QNX processes where only the interlock may switch the beam on."></p>
 
-## Build and test on a Linux host
+## Judges in 2 minutes
+
+1. Read the picture above. The left design is one program with shared state. The right design splits the same machine into separate QNX processes.
+2. Both designs get the same operator scenarios. A scenario is a text file of keystrokes and injected faults, timed in simulation ticks.
+3. The monolith is expected to deliver an unsafe beam on the historical scenarios. beamgate is expected to block them and name the rule that fired.
+4. Run `bash scripts/gerbang-ujian.sh` on any Linux machine to build the portable core and run the host tests.
+
+The repository is being built in public order: the build skeleton and host gate come first, then the safety core, the monolith, the QNX processes, and the adversary. The [Status](#status) section says exactly what exists today.
+
+## Why
+
+In the 1980s a radiotherapy machine gave several patients massive overdoses. The investigation by Leveson and Turner traced the deaths to software: tasks that shared one setup record without protection, a setup check that an operator edit could slip past, a one-byte counter that wrapped to zero and skipped a safety check, and no independent hardware interlock to catch any of it.
+
+These lessons are taught with slides. I wanted a system you can run, break and fix. beamgate-qnx rebuilds the failure classes in a small, honest simulator and then shows a different design refusing them, using the tools QNX gives every developer: separate address spaces, message passing, resource managers and process abilities.
+
+## How it works
+
+- **Scenarios.** Plain text files: at tick N, press a key; at tick M, kill or stall a process or corrupt a value; then state the expected outcome (`BLOCKED`, `UNSAFE` or `DELIVERED`).
+- **The monolith.** One process with one shared setup record and a tick-driven task loop. I wrote it from the published report to reproduce two bug classes: an operator edit that lands after the setup check, and an 8-bit counter that wraps to zero so the check is skipped.
+- **beamgate.** The same machine as separate QNX processes. `bg-console` takes operator input. `bg-verify` compares the prescription with what the simulated hardware reports and issues a numbered setup token that expires after a set number of ticks. `bg-dose` runs twice, as two independent dose channels. `bg-interlock` is the only process allowed to open `/dev/beamgate/beam` for writing, and it does so only with a valid token, fresh heartbeats from every role and both dose channels in range. `bg-hw` is the resource manager that simulates the hardware. `bg-launch` starts everything, locks process abilities and treats any dead child as beam off.
+- **One rulebook.** Every safety rule lives once, in `src/core/`, in portable C. The QNX processes call it. The host tests call it. Nothing is duplicated.
+- **AI adversary.** A seeded fuzzer, with an optional language-model path, writes new operator sequences that try to cause an unsafe beam. Every generated scenario is replayed on both designs.
+
+## See it run
+
+The host gate builds the portable core with gcc in C11 with warnings as errors, then runs the unit tests. This image is a real run, regenerated by `scripts/media.sh`.
+
+<p align="center"><img src="docs/media/host-gate.svg" width="640" alt="Terminal output of the host unit tests, every test reported ok"></p>
+
+## Run it
+
+On a Linux host with gcc, GNU make and Python 3:
 
 ```sh
 make host                      # portable core with gcc, C11, warnings as errors
 bash scripts/gerbang-ujian.sh  # host quality gate (unit tests)
 ```
 
-The QNX process layer (`src/qnx/`) is built natively on a QNX 8.0 target with `make qnx`. Host builds compile it to an empty unit.
+On a QNX 8.0 target with the native toolchain:
+
+```sh
+make qnx                       # core + QNX process layer with the target's clang
+```
+
+The QNX process layer in `src/qnx/` is wrapped in `#if defined(__QNX__)`, so a host build compiles it to an empty unit.
+
+## QNX connection
+
+beamgate is designed around QNX features, not just compiled for QNX. The process layer, which lands in a later commit, uses `resmgr_attach` and an `io_open` handler for `/dev/beamgate`, `name_attach` and `MsgSend`/`MsgReply` between roles, `timer_create` with pulses for heartbeats, and `procmgr_ability` in the launcher. The target is QNX 8.0 on x86_64 in QEMU, built natively on the target with clang. This section will name the exact files and functions as each layer lands.
+
+## Status
+
+What exists today:
+
+- Build skeleton: `Makefile` with `host`, `check` and `qnx` targets, Apache-2.0 licence, host-only CI.
+- Host gate: unit tests that build the core, run the C smoke test and enforce house rules on every source file (licence header, file length, no wall clock in the core, QNX layer guarded).
+- Decision records in [`docs/decisions/`](docs/decisions/).
+
+What comes next, in order: the safety core and scenario format, the monolith with the historical scenarios, the QNX processes, runs on a real QNX 8.0 target, fault injection, the adversary, and a replay dashboard.
+
+## Tests
+
+`bash scripts/gerbang-ujian.sh` checks every shell script with `bash -n`, builds the core with `make host`, then runs the Python `unittest` suite in `tests/`. The suite drives the C test binaries in `tests/c/` and checks house rules on every source file. CI runs the same script on every push.
 
 ## Design rules
 
-- C11 for target code. `src/core/` is portable POSIX, counts simulation ticks and never reads a wall clock.
-- Each safety rule lives once, in `src/core/`. The QNX layer calls it.
+- C11 for target code. `src/core/` is portable C, counts simulation ticks and never reads a wall clock.
 - Values that change (restart policy, rule limits, UI text) live in `config/` and `ui/strings.json`, not in code.
-- No timing numbers are published for QNX. Results are counts of scenario outcomes in simulation ticks.
+- No timing numbers are published for QNX. The licence terms do not allow publishing benchmark results, so results are counts of scenario outcomes in simulation ticks.
 
-Decisions are recorded in [`docs/decisions/`](docs/decisions/).
+## Limits
+
+- This is a teaching simulator. There is no real hardware, no real dose physics and no clinical meaning in any number it prints.
+- It shows that a design refuses specific failure classes in specific scenarios. It does not prove a system safe.
+- QNX results will come from one QEMU target. CI runs host tests only, because no QNX software runs in CI.
+- No timing, latency or jitter figures, by design (see Design rules).
+
+## Bahasa Melayu
+
+beamgate-qnx ialah simulator pendidikan interlock mesin radioterapi atas QNX 8.0, bukan peranti perubatan. Ia menjalankan senario operator yang sama pada dua reka bentuk: satu program dengan keadaan dikongsi, dan proses QNX berasingan yang hanya membenarkan pancaran melalui interlock. Bina di Linux dengan `make host`, uji dengan `bash scripts/gerbang-ujian.sh`.
 
 ## Reference
 
-N. G. Leveson and C. S. Turner, "An Investigation of the Therac-25 Accidents", *IEEE Computer*, 26(7), 1993. Cited as background only; no code in this repository comes from any other simulator.
+N. G. Leveson and C. S. Turner, "An Investigation of the Therac-25 Accidents", *IEEE Computer*, 26(7), 1993. Cited as background only. No code in this repository comes from any other simulator.
 
 ## License
 
