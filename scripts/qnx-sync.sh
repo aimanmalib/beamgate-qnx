@@ -7,5 +7,5 @@ cd "$(dirname "$0")/.."
 
 sha=$(git rev-parse --short=12 HEAD)
 bg_ssh_raw "mkdir -p $BG_DIR && cd $BG_DIR && rm -rf src include config scenarios tests Makefile"
-git archive --format=tar HEAD Makefile src include config scenarios | bg_ssh "tar -xf - && echo $sha > .sha"
+git archive --format=tar HEAD Makefile src include config scenarios | bg_ssh "tar -xmf - && echo $sha > .sha"
 echo "synced $sha to $BG_HOST:$BG_DIR"

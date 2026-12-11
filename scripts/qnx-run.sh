@@ -38,7 +38,7 @@ for s in "$@"; do
     cmd="sudo -n build/qnx/bg-launch -c config $s"
     [ "$d" = legacy ] && cmd="build/qnx/bin/bg-replay --design legacy --config config $s"
     f=results/qnx/$tag-$n-$d.jsonl
-    python3 -c 'import json,sys; print(json.dumps({"tick":0,"src":"run","ev":"header","uname":sys.argv[1],"sha":sys.argv[2],"scenario":sys.argv[3],"design":sys.argv[4],"command":sys.argv[5]}))' \
+    python3 -c 'import json,sys; print(json.dumps({"tick":0,"src":"run","ev":"header","uname":sys.argv[1],"sha":sys.argv[2],"scenario":sys.argv[3],"design":sys.argv[4],"command":sys.argv[5]},separators=(",",":")))' \
       "$uname_a" "$sha" "$n" "$d" "$cmd" >"$f"
     cat "$tmp/out/$n-$d.jsonl" >>"$f"
     rows+=("| \`$s\` | $d | $(cat "$tmp/out/$n-$d.err" | tail -n 1 | cut -d' ' -f3-) | $(cat "$tmp/out/$n-$d.rc") |")
@@ -60,5 +60,7 @@ left=$(grep -c '^left ' "$tmp/out/pids" || true)
   echo "|---|---|---|---|"
   printf '%s\n' "${rows[@]}"
 } >"results/qnx/RUN-$tag.md"
+# RUN.md = every RUN-<tag>.md, in name order.
+for r in results/qnx/RUN-*.md; do cat "$r"; echo; done >results/qnx/RUN.md
 printf '%s\n' "${rows[@]}"
 echo "left=$left"
