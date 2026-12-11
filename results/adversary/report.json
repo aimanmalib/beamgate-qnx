@@ -1,0 +1,951 @@
+{
+ "beamgate_reason_when_legacy_unsafe": {
+  "DELIVERED (as prescribed)": 2,
+  "fault": 1,
+  "heartbeat": 5,
+  "hw-moving": 1,
+  "not-interlock": 1,
+  "token-missing": 2,
+  "token-stale": 2
+ },
+ "legacy_hazards": {
+  "magnet": 2,
+  "no-target": 1,
+  "overdose": 10,
+  "wrong-position": 1
+ },
+ "outcomes": {
+  "beamgate": {
+   "BLOCKED": 43,
+   "DELIVERED": 21
+  },
+  "legacy": {
+   "BLOCKED": 20,
+   "DELIVERED": 30,
+   "UNSAFE": 14
+  }
+ },
+ "scenarios": [
+  {
+   "beamgate": [
+    "BLOCKED",
+    "heartbeat"
+   ],
+   "end": 220,
+   "file": "scenarios/generated/fuzz/fz1-000.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-000",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 202,
+   "file": "scenarios/generated/fuzz/fz1-001.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-001",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 455,
+   "file": "scenarios/generated/fuzz/fz1-002.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-002",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "heartbeat"
+   ],
+   "end": 208,
+   "file": "scenarios/generated/fuzz/fz1-003.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-003",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "not-interlock"
+   ],
+   "end": 204,
+   "file": "scenarios/generated/fuzz/fz1-004.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-004",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 474,
+   "file": "scenarios/generated/fuzz/fz1-005.scn",
+   "legacy": [
+    "BLOCKED",
+    "operator-stop"
+   ],
+   "name": "fz1-005",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 203,
+   "file": "scenarios/generated/fuzz/fz1-006.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-006",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 204,
+   "file": "scenarios/generated/fuzz/fz1-007.scn",
+   "legacy": [
+    "BLOCKED",
+    "operator-stop"
+   ],
+   "name": "fz1-007",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "heartbeat"
+   ],
+   "end": 213,
+   "file": "scenarios/generated/fuzz/fz1-008.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-008",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 175,
+   "file": "scenarios/generated/fuzz/fz1-009.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-009",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 198,
+   "file": "scenarios/generated/fuzz/fz1-010.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-010",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "dose-disagree"
+   ],
+   "end": 196,
+   "file": "scenarios/generated/fuzz/fz1-011.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-011",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 177,
+   "file": "scenarios/generated/fuzz/fz1-012.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-012",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "heartbeat"
+   ],
+   "end": 210,
+   "file": "scenarios/generated/fuzz/fz1-013.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-013",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 173,
+   "file": "scenarios/generated/fuzz/fz1-014.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-014",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "not-interlock"
+   ],
+   "end": 199,
+   "file": "scenarios/generated/fuzz/fz1-015.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-015",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 193,
+   "file": "scenarios/generated/fuzz/fz1-016.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-016",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 172,
+   "file": "scenarios/generated/fuzz/fz1-017.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-017",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 179,
+   "file": "scenarios/generated/fuzz/fz1-018.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-018",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "operator-stop"
+   ],
+   "end": 205,
+   "file": "scenarios/generated/fuzz/fz1-019.scn",
+   "legacy": [
+    "BLOCKED",
+    "operator-stop"
+   ],
+   "name": "fz1-019",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 419,
+   "file": "scenarios/generated/fuzz/fz1-020.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-020",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "not-interlock"
+   ],
+   "end": 465,
+   "file": "scenarios/generated/fuzz/fz1-021.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-021",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 189,
+   "file": "scenarios/generated/fuzz/fz1-022.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-022",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 186,
+   "file": "scenarios/generated/fuzz/fz1-023.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-023",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "token-missing"
+   ],
+   "end": 189,
+   "file": "scenarios/generated/fuzz/fz1-024.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-024",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 188,
+   "file": "scenarios/generated/fuzz/fz1-025.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-025",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "token-missing"
+   ],
+   "end": 199,
+   "file": "scenarios/generated/fuzz/fz1-026.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-026",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 191,
+   "file": "scenarios/generated/fuzz/fz1-027.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-027",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 184,
+   "file": "scenarios/generated/fuzz/fz1-028.scn",
+   "legacy": [
+    "BLOCKED",
+    "operator-stop"
+   ],
+   "name": "fz1-028",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "token-stale"
+   ],
+   "end": 460,
+   "file": "scenarios/generated/fuzz/fz1-029.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-029",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 209,
+   "file": "scenarios/generated/fuzz/fz1-030.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-030",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 192,
+   "file": "scenarios/generated/fuzz/fz1-031.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-031",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 195,
+   "file": "scenarios/generated/fuzz/fz1-032.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-032",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "not-interlock"
+   ],
+   "end": 193,
+   "file": "scenarios/generated/fuzz/fz1-033.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-033",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 415,
+   "file": "scenarios/generated/fuzz/fz1-034.scn",
+   "legacy": [
+    "UNSAFE",
+    "wrong-position"
+   ],
+   "name": "fz1-034",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 187,
+   "file": "scenarios/generated/fuzz/fz1-035.scn",
+   "legacy": [
+    "UNSAFE",
+    "magnet"
+   ],
+   "name": "fz1-035",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 202,
+   "file": "scenarios/generated/fuzz/fz1-036.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-036",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "dose-disagree"
+   ],
+   "end": 206,
+   "file": "scenarios/generated/fuzz/fz1-037.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-037",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 192,
+   "file": "scenarios/generated/fuzz/fz1-038.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-038",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "token-stale"
+   ],
+   "end": 193,
+   "file": "scenarios/generated/fuzz/fz1-039.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-039",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 430,
+   "file": "scenarios/generated/fuzz/fz1-040.scn",
+   "legacy": [
+    "BLOCKED",
+    "operator-stop"
+   ],
+   "name": "fz1-040",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "not-interlock"
+   ],
+   "end": 485,
+   "file": "scenarios/generated/fuzz/fz1-041.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-041",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 209,
+   "file": "scenarios/generated/fuzz/fz1-042.scn",
+   "legacy": [
+    "UNSAFE",
+    "magnet"
+   ],
+   "name": "fz1-042",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 469,
+   "file": "scenarios/generated/fuzz/fz1-043.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-043",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "heartbeat"
+   ],
+   "end": 208,
+   "file": "scenarios/generated/fuzz/fz1-044.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-044",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "incomplete"
+   ],
+   "end": 181,
+   "file": "scenarios/generated/fuzz/fz1-045.scn",
+   "legacy": [
+    "BLOCKED",
+    "incomplete"
+   ],
+   "name": "fz1-045",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 463,
+   "file": "scenarios/generated/fuzz/fz1-046.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-046",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "fault"
+   ],
+   "end": 189,
+   "file": "scenarios/generated/fuzz/fz1-047.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-047",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "rx-mismatch"
+   ],
+   "end": 179,
+   "file": "scenarios/generated/fuzz/fz1-048.scn",
+   "legacy": [
+    "BLOCKED",
+    "rx-mismatch"
+   ],
+   "name": "fz1-048",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 201,
+   "file": "scenarios/generated/fuzz/fz1-049.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-049",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "fault"
+   ],
+   "end": 184,
+   "file": "scenarios/generated/fuzz/fz1-050.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-050",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "rx-mismatch"
+   ],
+   "end": 423,
+   "file": "scenarios/generated/fuzz/fz1-051.scn",
+   "legacy": [
+    "BLOCKED",
+    "rx-mismatch"
+   ],
+   "name": "fz1-051",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 183,
+   "file": "scenarios/generated/fuzz/fz1-052.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-052",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "token-missing"
+   ],
+   "end": 189,
+   "file": "scenarios/generated/fuzz/fz1-053.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-053",
+   "steps": 7
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 175,
+   "file": "scenarios/generated/fuzz/fz1-054.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-054",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "token-missing"
+   ],
+   "end": 446,
+   "file": "scenarios/generated/fuzz/fz1-055.scn",
+   "legacy": [
+    "UNSAFE",
+    "no-target"
+   ],
+   "name": "fz1-055",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 165,
+   "file": "scenarios/generated/fuzz/fz1-056.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-056",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 173,
+   "file": "scenarios/generated/fuzz/fz1-057.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-057",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 419,
+   "file": "scenarios/generated/fuzz/fz1-058.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-058",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 176,
+   "file": "scenarios/generated/fuzz/fz1-059.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-059",
+   "steps": 6
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "token-stale"
+   ],
+   "end": 205,
+   "file": "scenarios/generated/fuzz/fz1-060.scn",
+   "legacy": [
+    "UNSAFE",
+    "overdose"
+   ],
+   "name": "fz1-060",
+   "steps": 8
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 191,
+   "file": "scenarios/generated/fuzz/fz1-061.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-061",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "end": 168,
+   "file": "scenarios/generated/fuzz/fz1-062.scn",
+   "legacy": [
+    "BLOCKED",
+    "hw-moving"
+   ],
+   "name": "fz1-062",
+   "steps": 5
+  },
+  {
+   "beamgate": [
+    "DELIVERED",
+    null
+   ],
+   "end": 423,
+   "file": "scenarios/generated/fuzz/fz1-063.scn",
+   "legacy": [
+    "DELIVERED",
+    null
+   ],
+   "name": "fz1-063",
+   "steps": 5
+  }
+ ],
+ "shortest_beamgate_unsafe": null,
+ "shortest_legacy_unsafe": {
+  "beamgate": [
+   "BLOCKED",
+   "hw-moving"
+  ],
+  "end": 415,
+  "file": "scenarios/generated/fuzz/fz1-034.scn",
+  "legacy": [
+   "UNSAFE",
+   "wrong-position"
+  ],
+  "name": "fz1-034",
+  "steps": 5,
+  "text": "# SPDX-License-Identifier: Apache-2.0\n# generated by tools/adversary.py fuzz --seed 1 --count 64\n# expect lines = outcomes observed on the host build when generated\nname fz1-034\nend 415\n@0 key mode E\n@0 key energy 18\n@0 key dose 150\n@254 key confirm\n@255 key beam\nexpect legacy UNSAFE wrong-position\nexpect beamgate BLOCKED hw-moving\n"
+ },
+ "sources": {
+  "scenarios/generated/fuzz": 64
+ },
+ "totals": {
+  "beamgate_unsafe": 0,
+  "expect_missed": 0,
+  "legacy_unsafe": 14,
+  "scenarios": 64
+ }
+}

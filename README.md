@@ -112,9 +112,10 @@ What exists today:
 - Sabotage tests: the host gate builds a broken copy (rules removed, or the counter bug fixed) and checks that the scenarios notice.
 - Runs on a real QNX 8.0 target (x86_64, QEMU): the four history scenarios on both designs, with the same outcomes as on the host (`results/qnx/RUN.md`). `scripts/qnx-sync.sh`, `qnx-build.sh` and `qnx-run.sh` make the runs.
 - Seven fault scenarios in `scenarios/faults/`, run on the host and on QNX (`results/qnx/RUN-faults.md`): beamgate blocks all 7 with a named reason, the monolith gives an unsafe beam in 4.
+- The AI adversary in `tools/adversary.py`: a seeded fuzzer (and an optional language-model path) writes scenarios, replays them on both designs and reports what the physics check saw (`results/adversary/REPORT.md`). Seed 1, 64 scenarios: the monolith is unsafe in 14, beamgate in 0. A sabotage test turns the heartbeat rule off and the same corpus finds an unsafe beam.
 - Decision records in [`docs/decisions/`](docs/decisions/).
 
-What comes next, in order: the adversary and a replay dashboard.
+What comes next: a replay dashboard.
 
 ## Tests
 
