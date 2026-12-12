@@ -4,6 +4,7 @@ All notable changes, newest first. Counts come from `results/`.
 
 ## Unreleased
 
+- Submission gallery (decision 0011): eight 3:2 cards built from committed results by `tools/gallery.py`; `docs/hantar/BORANG.md` lists them with their captions.
 - Pre-release audit (decision 0010): whole history checked for QNX files, timing figures and machine paths; the video tool's narration settings are no longer tracked.
 - Replay dashboard in `ui/`: both designs on one tick axis, beam lamps, processes, event log, scenario file and run record; English and Bahasa Melayu.
 - Codelab `docs/tutorial.md`: add a prescription dose limit rule and prove it with a scenario. The host gate applies and builds it.
