@@ -1,0 +1,14 @@
+# Changelog
+
+All notable changes, newest first. Counts come from `results/`.
+
+## Unreleased
+
+- Replay dashboard in `ui/`: both designs on one tick axis, beam lamps, processes, event log, scenario file and run record; English and Bahasa Melayu.
+- Codelab `docs/tutorial.md`: add a prescription dose limit rule and prove it with a scenario. The host gate applies and builds it.
+- AI adversary: seeded fuzzer and optional language-model path. Seed 1, 64 scenarios: monolith unsafe in 14, beamgate in 0, on the host and on QNX 8.0.
+- Seven fault scenarios on QNX 8.0: beamgate blocks all 7; the forged beam open gets `EPERM`.
+- First runs on QNX 8.0: four history scenarios on both designs, same outcomes as the host.
+- QNX process layer: resource manager, message passing, abilities, supervision.
+- The monolith and the two historical failure classes; `bg-replay`.
+- Safety core in portable C11 with host tests.

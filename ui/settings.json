@@ -1,0 +1,11 @@
+{
+ "_note": "Dashboard behaviour. Edit here, not in app.js.",
+ "ticks_per_second": 40,
+ "default_run": "history/edit-race",
+ "default_lang": "en",
+ "langs": ["en", "bm"],
+ "beamgate_roles": ["console", "verify", "interlock", "dose-a", "dose-b", "hw"],
+ "legacy_tasks": ["console", "verify", "interlock", "dose-a", "dose-b"],
+ "repo_root": "..",
+ "report": "results/adversary/report.json"
+}
