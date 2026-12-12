@@ -93,6 +93,17 @@ class GallerySet(unittest.TestCase):
         self.assertEqual(gallery.check(self.cfg), [])
         self.assertEqual(quiet(gallery.main, ["--check"]), 0)
 
+    def test_check_wants_every_png(self):
+        with tempfile.TemporaryDirectory() as d:
+            for f in gallery.GALLERY.iterdir():
+                if f.name != self.cards[-1]["id"] + ".png":
+                    (pathlib.Path(d) / f.name).write_bytes(f.read_bytes())
+            real, gallery.GALLERY = gallery.GALLERY, pathlib.Path(d)
+            try:
+                self.assertIn(self.cards[-1]["id"] + ".png", gallery.check(self.cfg))
+            finally:
+                gallery.GALLERY = real
+
 
 class CardPages(unittest.TestCase):
     def test_html_only_is_self_contained_with_disclaimer(self):
@@ -104,7 +115,8 @@ class CardPages(unittest.TestCase):
             self.assertEqual([f.stem for f in files], sorted(c["id"] for c in cfg["cards"]))
             for c in cfg["cards"]:
                 page = (pathlib.Path(d) / f"{c['id']}.html").read_text(encoding="utf-8")
-                self.assertIn(ui[c.get("lang", "en")]["ui"]["disclaimer"], page, c["id"])
+                self.assertIn("not a medical device", page, c["id"])
+                self.assertIn(ui["en"]["ui"]["disclaimer"], page, c["id"])
                 self.assertIsNone(re.search(r"(src|href)=\"https?:|url\(\"?https?:|@import", page), c["id"])
 
     def test_json_lines_wrap_only_after_a_comma(self):

@@ -221,7 +221,7 @@ def card_html(card, cfg, shot=None):
     for k, v in {"{sans}": data_url(cfg["fonts"]["sans"], "font/woff2"), "{mono}": data_url(cfg["fonts"]["mono"], "font/woff2"),
                  "{w}": str(w), "{h}": str(h), "{px}": str(card.get("term_px", cfg["term_px"]))}.items():
         css = css.replace(k, v)
-    ui = strings(cfg, card.get("lang", "en"))
+    ui = strings(cfg, "en")  # judges read English: every footer carries the English disclaimer, whatever the card language
     lang = "ms" if card.get("lang") == "bm" else "en"
     src = f"<code>{html.escape(sources(card)[0])}</code>"
     return (f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{html.escape(card["title"])}</title>'
@@ -262,6 +262,10 @@ def check(cfg):
     stale = sorted(k for k in set(have) | set(want) if have.get(k) != want.get(k))
     if (GALLERY / "README.md").read_text(encoding="utf-8") != readme(cfg):
         stale.append("README.md")
+    for c in cfg["cards"]:
+        png = GALLERY / f"{c['id']}.png"
+        if not png.is_file() or png_size(png.read_bytes()[:24]) != tuple(cfg["size"]):
+            stale.append(png.name)
     return stale
 
 
