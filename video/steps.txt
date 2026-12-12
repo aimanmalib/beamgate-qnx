@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Steps of the demo video's terminal take, played by video/play.sh. One command per line; every
+# command really runs. "@pause N" waits N seconds on camera, "@note TEXT" prints a dim comment,
+# "@mark NAME" records the take time of that point so the video can cut there.
+@pause 1
+@mark keys
+@note the operator keystrokes of the edit race, in simulation ticks
+grep '^@' scenarios/history/edit-race.scn
+@mark race
+@note the same keystrokes on both designs, played on the QNX 8.0 target
+scripts/qnx-show.sh scenarios/history/edit-race.scn
+@pause 3
+@mark kill
+@note beam on, then the console process is killed
+scripts/qnx-show.sh --design beamgate scenarios/faults/console-killed.scn
+@pause 3
+@mark forge
+@note a process that is not the interlock opens /dev/beamgate/beam for writing
+scripts/qnx-show.sh --design beamgate scenarios/faults/forge-beam.scn
+@pause 3
+@mark adversary
+@note the shortest case the AI adversary found, on the QNX 8.0 target
+scripts/qnx-show.sh scenarios/generated/fuzz/fz1-034.scn
+@note unsafe runs in the recorded adversary corpus on QNX 8.0 (64 scenarios)
+grep -c 'legacy | UNSAFE' results/qnx/RUN-adversary.md
+grep -c 'beamgate | UNSAFE' results/qnx/RUN-adversary.md
+@pause 3
+@mark end
