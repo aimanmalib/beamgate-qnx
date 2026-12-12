@@ -1,0 +1,27 @@
+{
+ "_nota": "Spoken lines of the demo video. sari = caption on screen, baca = text read aloud (numbers and names spelled out). Every claim traces to a committed file: results/qnx/RUN-*.md and results/qnx/*.jsonl (outcomes, counts), README.md QNX connection (APIs), video/steps.txt (the terminal take). No timing figure from the target is spoken or shown.",
+ "baris": [
+  {"id": "kait", "sari": "Same keystrokes. Different architecture. This is an educational simulation of a radiotherapy machine. It is not a medical device.",
+   "baca": "Same keystrokes. Different architecture. This is an educational simulation of a radiotherapy machine. It is not a medical device."},
+  {"id": "sejarah", "sari": "In the 1980s, software in a radiotherapy machine gave patients massive overdoses. The published investigation found two bug classes: an operator edit the treatment setup never saw, and a one-byte counter that rolled over to zero and skipped a safety check.",
+   "baca": "In the nineteen eighties, software in a radiotherapy machine gave patients massive overdoses. The published investigation found two bug classes: an operator edit the treatment setup never saw, and a one-byte counter that rolled over to zero and skipped a safety check."},
+  {"id": "dua", "sari": "I built the same simulated machine twice. The monolith is one program with one shared setup record. beamgate splits it into separate QNX processes that talk by message passing, and only the interlock may open the beam device.",
+   "baca": "I built the same simulated machine twice. The monolith is one program with one shared setup record. Beamgate splits it into separate Q N X processes that talk by message passing, and only the interlock may open the beam device."},
+  {"id": "lumba", "sari": "This is a real run on a QNX 8.0 target. The operator types an X-ray prescription, confirms it, then changes the mode to electrons. The monolith fires its old copy with no target in the beam. Unsafe. On beamgate, the verify token was for the old prescription, so the interlock blocks the beam.",
+   "baca": "This is a real run on a Q N X eight point oh target. The operator types an X-ray prescription, confirms it, then changes the mode to electrons. The monolith fires its old copy, with no target in the beam. Unsafe. On beamgate, the verify token was for the old prescription, so the interlock blocks the beam."},
+  {"id": "bunuh", "sari": "Next, the beam is on and the console process is killed. Its heartbeat stops, and the interlock turns the beam off.",
+   "baca": "Next, the beam is on, and the console process is killed. Its heartbeat stops, and the interlock turns the beam off."},
+  {"id": "palsu", "sari": "Now a process that is not the interlock opens the beam device for writing. The resource manager's open handler refuses it with EPERM.",
+   "baca": "Now a process that is not the interlock opens the beam device for writing. The resource manager's open handler refuses it, with E PERM."},
+  {"id": "musuh", "sari": "Then the AI adversary. It generates operator sessions with faults inside the setup window. Its shortest find confirms on tick 254. The monolith's counter rolls over, the check is skipped, and the beam fires with the turntable in the wrong position. beamgate blocks it.",
+   "baca": "Then the A I adversary. It generates operator sessions with faults inside the setup window. Its shortest find confirms on tick two hundred fifty-four. The monolith's counter rolls over, the check is skipped, and the beam fires with the turntable in the wrong position. Beamgate blocks it."},
+  {"id": "angka", "sari": "Of 64 generated scenarios run on QNX, 14 are unsafe on the monolith. None are unsafe on beamgate.",
+   "baca": "Of sixty-four generated scenarios run on Q N X, fourteen are unsafe on the monolith. None are unsafe on beamgate."},
+  {"id": "papan", "sari": "A static dashboard replays the logs from the QNX runs, tick by tick, in English or Malay.",
+   "baca": "A static dashboard replays the logs from the Q N X runs, tick by tick, in English or Malay."},
+  {"id": "sambung", "sari": "Under the hood: a resource manager with its own open handler, named channels with MsgSend and MsgReply, a timer pulse for the ticks, and a launcher that locks its abilities and drops root before it starts each process.",
+   "baca": "Under the hood: a resource manager with its own open handler, named channels with message send and message reply, a timer pulse for the ticks, and a launcher that locks its abilities and drops root before it starts each process."},
+  {"id": "tutup", "sari": "beamgate-qnx. C11, Apache 2.0. The codelab shows how to add your own interlock rule and prove it on QNX.",
+   "baca": "Beamgate Q N X. C eleven, Apache two point oh. The codelab shows how to add your own interlock rule, and prove it on Q N X."}
+ ]
+}

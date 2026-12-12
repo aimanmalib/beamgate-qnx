@@ -1,0 +1,221 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0
+     Source of the demo video. index.html is generated from this template and video/filem.json by the video
+     build step; words, voice start times and terminal cut points live in video/filem.json.
+     Colours and fonts are the replay dashboard's (ui/style.css). The terminal footage is one real take on a
+     QNX 8.0 target (video/steps.txt, video/record.sh). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <!--TOKEN-->
+    <style>
+      @font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; src: url("fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2"); }
+      @font-face { font-family: "Atkinson Hyperlegible Mono"; font-style: normal; font-weight: 200 800; src: url("fonts/atkinson-hyperlegible-mono-latin.woff2") format("woff2"); }
+      :root {
+        --ink-0: #0b1620; --ink-1: #12222e; --ink-2: #1a2f3e; --line: #2a3d4c;
+        --text: #e9eef2; --mute: #9db0bf;
+        --safe: #2ec4b6; --safe-ink: #6fe0d4; --unsafe: #e5484d; --unsafe-ink: #ff9a9d; --beam: #f2b33d;
+        --sans: "Atkinson Hyperlegible Next", sans-serif;
+        --mono: "Atkinson Hyperlegible Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ink-0); }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--ink-0); color: var(--text); font-family: var(--sans); }
+      .scene { position: absolute; inset: 0; overflow: hidden; background: var(--ink-0); padding: 120px 160px 0; }
+      .note { position: absolute; top: 22px; right: 40px; z-index: 40; font: 500 26px/1 var(--sans); color: var(--mute); }
+
+      /* hook: one beam, two architectures */
+      .hook-a, .hook-b { font: 700 104px/1.02 var(--sans); letter-spacing: -0.025em; }
+      .hook-b { color: var(--mute); }
+      .lanes { margin-top: 88px; display: grid; gap: 40px; }
+      .lane { display: grid; grid-template-columns: 330px 1fr 420px; align-items: center; column-gap: 32px; }
+      .lane-name { font: 600 34px/1.1 var(--sans); color: var(--mute); }
+      .track { position: relative; height: 72px; border: 2px solid var(--line); border-radius: 10px; }
+      .beam { position: absolute; left: 0; top: 24px; height: 20px; width: 100%; background: var(--beam); border-radius: 0 10px 10px 0; transform-origin: left center; }
+      #beam-b { width: 58%; }
+      .gate { position: absolute; left: 58%; top: -14px; width: 14px; height: 96px; background: var(--safe); border-radius: 4px; }
+      .verdict { font: 700 34px/1 var(--mono); }
+      #verdict-a { color: var(--unsafe-ink); }
+      #verdict-b { color: var(--safe-ink); }
+
+      /* history */
+      .h-title { font: 700 76px/1.08 var(--sans); letter-spacing: -0.02em; max-width: 1460px; }
+      .classes { margin-top: 72px; display: grid; gap: 36px; max-width: 1400px; }
+      .cls { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; }
+      .cls b { font: 700 64px/1 var(--mono); color: var(--beam); }
+      .cls span { font: 500 46px/1.25 var(--sans); }
+      .source { position: absolute; left: 160px; bottom: 150px; font: 400 28px/1.3 var(--sans); color: var(--mute); }
+
+      /* designs diagram */
+      #s-designs { display: flex; align-items: center; justify-content: center; padding: 60px 0 140px; }
+      #s-designs img { width: 1640px; height: auto; }
+
+      /* terminal */
+      .term { padding: 0; }
+      .term-label { position: absolute; top: 22px; left: 227px; font: 600 26px/1 var(--sans); color: var(--text); }
+      .term-label i { font-style: normal; color: var(--beam); margin-left: 14px; }
+      .frame { position: absolute; left: 227px; top: 64px; width: 1466px; height: 876px; border-radius: 12px; outline: 2px solid var(--line); }
+
+      /* adversary counts: one cell per generated scenario */
+      .n-title { font: 700 64px/1.1 var(--sans); letter-spacing: -0.02em; }
+      .n-title small { display: block; margin-top: 14px; font: 500 34px/1.2 var(--sans); color: var(--mute); letter-spacing: 0; }
+      .grids { margin-top: 64px; display: grid; gap: 52px; }
+      .grow { display: grid; grid-template-columns: 330px 1fr; align-items: center; column-gap: 32px; }
+      .gname { font: 600 34px/1.2 var(--sans); }
+      .gname em { display: block; font: 700 46px/1.1 var(--mono); font-style: normal; margin-top: 6px; }
+      #g-mono .gname em { color: var(--unsafe-ink); }
+      #g-gate .gname em { color: var(--safe-ink); }
+      .cells { display: grid; grid-template-columns: repeat(32, 34px); gap: 8px; }
+      .cell { width: 34px; height: 34px; border-radius: 6px; border: 2px solid var(--line); background: var(--ink-1); }
+      .cell.bad { background: var(--unsafe); border-color: var(--unsafe); }
+
+      /* dashboard */
+      #s-dash { padding: 64px 0 0; display: flex; flex-direction: column; align-items: center; }
+      .dash-label { font: 600 34px/1 var(--sans); margin-bottom: 28px; }
+      .shot { width: 1240px; height: 780px; overflow: hidden; border-radius: 12px; outline: 2px solid var(--line); }
+      .shot img { width: 1240px; height: auto; display: block; }
+
+      /* QNX connection */
+      .api-title { font: 700 64px/1.1 var(--sans); letter-spacing: -0.02em; margin-bottom: 56px; }
+      .api { display: grid; grid-template-columns: 560px 1fr; row-gap: 26px; column-gap: 48px; max-width: 1600px; }
+      .api code { font: 600 38px/1.25 var(--mono); color: var(--safe-ink); }
+      .api span { font: 500 38px/1.25 var(--sans); }
+
+      /* close */
+      .c-title { font: 700 128px/1 var(--sans); letter-spacing: -0.03em; }
+      .c-url { margin-top: 40px; font: 600 48px/1 var(--mono); color: var(--beam); }
+      .c-meta { margin-top: 32px; font: 500 38px/1.3 var(--sans); color: var(--text); }
+      .c-foot { position: absolute; left: 160px; bottom: 150px; display: grid; gap: 12px; font: 400 28px/1.3 var(--sans); color: var(--mute); }
+      .c-foot strong { color: var(--text); font-weight: 600; }
+
+      .cap { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; z-index: 50; }
+      .cap span { display: inline-block; font: 600 38px/1.25 var(--sans); color: var(--text); background: rgba(11, 22, 32, 0.92); padding: 8px 22px 10px; border-radius: 10px; max-width: 1640px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{tempoh}}" data-width="1920" data-height="1080">
+      <div class="note">{{penafian}}</div>
+
+      <div id="s-hook" class="clip scene" data-start="0" data-duration="9.0" data-track-index="1">
+        <div class="hook-a">{{kait_a}}</div>
+        <div class="hook-b">{{kait_b}}</div>
+        <div class="lanes">
+          <div class="lane"><div class="lane-name">{{lorong_a}}</div>
+            <div class="track"><div id="beam-a" class="beam"></div></div><div id="verdict-a" class="verdict">{{hasil_a}}</div></div>
+          <div class="lane"><div class="lane-name">{{lorong_b}}</div>
+            <div class="track"><div id="beam-b" class="beam"></div><div id="gate" class="gate"></div></div><div id="verdict-b" class="verdict">{{hasil_b}}</div></div>
+        </div>
+      </div>
+
+      <div id="s-history" class="clip scene" data-start="9.0" data-duration="15.2" data-track-index="1">
+        <div class="h-title">{{sejarah_tajuk}}</div>
+        <div class="classes">
+          <div id="cls-a" class="cls"><b>A</b><span>{{kelas_a}}</span></div>
+          <div id="cls-b" class="cls"><b>B</b><span>{{kelas_b}}</span></div>
+        </div>
+        <div class="source">{{sumber}}</div>
+      </div>
+
+      <div id="s-designs" class="clip scene" data-start="24.2" data-duration="15.6" data-track-index="1">
+        <img src="assets/designs.svg" alt="" />
+      </div>
+
+      <div id="s-race" class="clip scene term" data-start="39.8" data-duration="19.5" data-track-index="1">
+        <div class="term-label">{{rakaman}}<i>{{langkah_lumba}}</i></div>
+        <img class="frame" src="assets/race.png" alt="" />
+      </div>
+      <video id="t1" class="clip frame" src="assets/term.mp4" data-start="39.8" data-duration="{{t1_d}}" data-media-start="{{t1_m}}" data-track-index="10" muted playsinline></video>
+
+      <div id="s-kill" class="clip scene term" data-start="59.3" data-duration="7.4" data-track-index="1">
+        <div class="term-label">{{rakaman}}<i>{{langkah_bunuh}}</i></div>
+        <img class="frame" src="assets/kill.png" alt="" />
+      </div>
+      <video id="t2" class="clip frame" src="assets/term.mp4" data-start="59.3" data-duration="{{t2_d}}" data-media-start="{{t2_m}}" data-track-index="11" muted playsinline></video>
+
+      <div id="s-forge" class="clip scene term" data-start="66.7" data-duration="9.4" data-track-index="1">
+        <div class="term-label">{{rakaman}}<i>{{langkah_palsu}}</i></div>
+        <img class="frame" src="assets/forge.png" alt="" />
+      </div>
+      <video id="t3" class="clip frame" src="assets/term.mp4" data-start="66.7" data-duration="{{t3_d}}" data-media-start="{{t3_m}}" data-track-index="12" muted playsinline></video>
+
+      <div id="s-adv" class="clip scene term" data-start="76.1" data-duration="17.2" data-track-index="1">
+        <div class="term-label">{{rakaman}}<i>{{langkah_musuh}}</i></div>
+        <img class="frame" src="assets/adversary.png" alt="" />
+      </div>
+      <video id="t4" class="clip frame" src="assets/term.mp4" data-start="76.1" data-duration="{{t4_d}}" data-media-start="{{t4_m}}" data-track-index="13" muted playsinline></video>
+
+      <div id="s-count" class="clip scene" data-start="93.3" data-duration="8.0" data-track-index="1">
+        <div class="n-title">{{korpus}} {{korpus_label}}<small>One cell per scenario. Red: the physics check saw an unsafe beam.</small></div>
+        <div class="grids" data-bad="{{rosak_senarai}}" data-n="{{korpus}}">
+          <div id="g-mono" class="grow"><div class="gname">{{lorong_a}}<em>{{rosak_monolith}} unsafe</em></div><div class="cells"></div></div>
+          <div id="g-gate" class="grow"><div class="gname">beamgate<em>{{rosak_beamgate}} unsafe</em></div><div class="cells"></div></div>
+        </div>
+      </div>
+
+      <div id="s-dash" class="clip scene" data-start="101.3" data-duration="7.0" data-track-index="1">
+        <div class="dash-label">{{papan}}</div>
+        <div class="shot"><img id="dash-img" src="assets/ui-desktop.png" alt="" /></div>
+      </div>
+
+      <div id="s-api" class="clip scene" data-start="108.3" data-duration="14.0" data-track-index="1">
+        <div class="api-title">QNX connection</div>
+        <div class="api">
+          <code>resmgr_attach, io_open</code><span>/dev/beamgate: only the interlock may open the beam for writing</span>
+          <code>name_attach, MsgSend</code><span>every role is its own process, with its own channel</span>
+          <code>timer_create + pulse</code><span>simulation ticks; a silent role is a dead role</span>
+          <code>procmgr_ability</code><span>the launcher locks abilities and drops root first</span>
+        </div>
+      </div>
+
+      <div id="s-close" class="clip scene" data-start="122.3" data-duration="12.7" data-track-index="1">
+        <div class="c-title">{{tajuk}}</div>
+        <div class="c-url">{{url}}</div>
+        <div class="c-meta">{{lesen}}</div>
+        <div class="c-foot"><strong>{{penafian}}</strong><span>{{kredit}}</span></div>
+      </div>
+
+      <div id="captions">
+        <!--SARI-->
+      </div>
+      <!--SUARA-->
+    </div>
+    <script>
+      // One cell per generated scenario; the indices that were unsafe on the monolith come from filem.json.
+      const grids = document.querySelector(".grids");
+      const bad = new Set(grids.dataset.bad.split(",").filter(Boolean).map(Number));
+      document.querySelectorAll(".cells").forEach((box, row) => {
+        for (let i = 0; i < +grids.dataset.n; i++) {
+          const c = document.createElement("div");
+          c.className = "cell" + (row === 0 && bad.has(i) ? " bad" : "");
+          box.appendChild(c);
+        }
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // The authored moment: one beam per design. It runs through the monolith; beamgate's gate stops it.
+      tl.fromTo("#beam-a", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "expo.out" }, 3.0);
+      tl.fromTo("#beam-a", { backgroundColor: "#f2b33d" }, { backgroundColor: "#e5484d", duration: 0.3 }, 4.2);
+      tl.fromTo("#verdict-a", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.3);
+      tl.fromTo("#beam-b", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "expo.out" }, 3.0);
+      tl.fromTo("#gate", { scaleY: 0.4 }, { scaleY: 1, duration: 0.4, ease: "back.out(2)" }, 3.6);
+      tl.fromTo("#verdict-b", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.3);
+      tl.fromTo("#cls-a", { opacity: 0.25 }, { opacity: 1, duration: 0.4 }, 14.0);
+      tl.fromTo("#cls-b", { opacity: 0.25 }, { opacity: 1, duration: 0.4 }, 17.0);
+      tl.fromTo("#g-mono .cell.bad", { backgroundColor: "#12222e", borderColor: "#2a3d4c" },
+        { backgroundColor: "#e5484d", borderColor: "#e5484d", duration: 0.25, stagger: 0.12 }, 95.6);
+      tl.fromTo("#dash-img", { y: 0 }, { y: -260, duration: 6.0, ease: "power1.inOut" }, 101.8);
+      document.querySelectorAll(".api code").forEach((el, i) => {
+        tl.fromTo([el, el.nextElementSibling], { opacity: 0.2 }, { opacity: 1, duration: 0.3 }, 109.0 + i * 3.0);
+      });
+      document.querySelectorAll(".cap span").forEach((s) => {
+        const c = s.parentElement, st = +c.dataset.start, du = +c.dataset.duration;
+        tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, st);
+        tl.to(s, { opacity: 0, duration: 0.1, ease: "power2.in" }, st + du - 0.1);
+      });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>

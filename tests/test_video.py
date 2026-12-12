@@ -75,6 +75,89 @@ class TrimCast(unittest.TestCase):
         self.assertEqual(trim.read_marks("race 1.5\nkill 30.25\n"), {"race": 1.5, "kill": 30.25})
 
 
+    def test_last_screen_is_held(self):
+        import json  # noqa: PLC0415
+        import tempfile  # noqa: PLC0415
+        with tempfile.TemporaryDirectory() as d:
+            cast, marks = f"{d}/in.cast", f"{d}/m.txt"
+            with open(cast, "w", encoding="utf-8") as f:
+                f.write('{"version": 2}\n[0.5, "o", "a"]\n[9.0, "o", "0\\r\\n"]\n')
+            with open(marks, "w", encoding="utf-8") as f:
+                f.write("end 9.5\n")
+            with contextlib.redirect_stdout(io.StringIO()):
+                trim.main([cast, marks, f"{d}/out.cast", f"{d}/out.json", "--idle", "1", "--hold", "2"])
+            rows = [json.loads(r) for r in open(f"{d}/out.cast", encoding="utf-8").read().splitlines()[1:]]
+        self.assertEqual([r[0] for r in rows], [0.5, 1.5, 3.5])  # the final output stays on screen 2 s
+
+
+class Film(unittest.TestCase):
+    """video/filem.json and video/skrip.json say what results/qnx/RUN-adversary.md says."""
+
+    def setUp(self):
+        import json  # noqa: PLC0415
+        self.film = json.loads((ROOT / "video/filem.json").read_text(encoding="utf-8"))
+        self.script = json.loads((ROOT / "video/skrip.json").read_text(encoding="utf-8"))
+        rows = re.findall(r"^\| `scenarios/generated/fuzz/fz1-(\d+)\.scn` \| (legacy|beamgate) \| ([A-Z]+)",
+                          (QNX / "RUN-adversary.md").read_text(encoding="utf-8"), re.M)
+        self.n = len({r[0] for r in rows})
+        self.bad = {d: sorted(int(r[0]) for r in rows if r[1] == d and r[2] == "UNSAFE") for d in ("legacy", "beamgate")}
+
+    def test_counts_on_screen_match_the_qnx_run(self):
+        t = self.film["teks"]
+        self.assertEqual(int(t["korpus"]), self.n)
+        self.assertEqual(int(t["rosak_monolith"]), len(self.bad["legacy"]))
+        self.assertEqual(int(t["rosak_beamgate"]), len(self.bad["beamgate"]))
+        self.assertEqual([int(x) for x in t["rosak_senarai"].split(",")], self.bad["legacy"])
+
+    def test_counts_spoken_match_the_qnx_run(self):
+        line = next(b["sari"] for b in self.script["baris"] if b["id"] == "angka")
+        self.assertIn(f"Of {self.n} generated scenarios", line)
+        self.assertIn(f"{len(self.bad['legacy'])} are unsafe on the monolith", line)
+        self.assertEqual(len(self.bad["beamgate"]), 0)
+        self.assertIn("None are unsafe on beamgate", line)
+
+    def test_every_voice_line_is_placed_once_in_order(self):
+        ids = [b["id"] for b in self.script["baris"]]
+        placed = [v["id"] for v in self.film["suara"]]
+        self.assertEqual(placed, ids)
+        starts = [v["mula"] for v in self.film["suara"]]
+        self.assertEqual(starts, sorted(starts))
+        self.assertLess(self.film["tempoh"], 180)
+
+    def test_terminal_cuts_stay_inside_the_take(self):
+        t = self.film["teks"]
+        for i in range(1, 5):
+            self.assertGreaterEqual(float(t[f"t{i}_m"]), 0)
+            self.assertGreater(float(t[f"t{i}_d"]), 0)
+        starts = [float(t[f"t{i}_m"]) for i in range(1, 5)]
+        self.assertEqual(starts, sorted(starts))
+
+    def test_video_text_carries_the_disclaimer_and_no_ai_voice_label(self):
+        t = self.film["teks"]
+        self.assertIn("Not a medical device", t["penafian"])
+        self.assertIn("not a medical device", self.script["baris"][0]["sari"])
+        tmpl = (ROOT / "video/index.tmpl").read_text(encoding="utf-8")
+        self.assertIn("{{penafian}}", tmpl)
+        self.assertNotIn("label_ai", tmpl)
+
+
+class Subtitles(unittest.TestCase):
+    def test_srt_from_captions(self):
+        srt = load("video/srt.py", "srt")
+        page = ('<div id="cap-a-0" class="clip cap" data-start="0.75" data-duration="1.26" data-track-index="30">'
+                '<span>Same keystrokes.</span></div>'
+                '<div id="cap-b-0" class="clip cap" data-start="61.5" data-duration="2.0" data-track-index="30">'
+                '<span>A &amp; B</span></div>')
+        self.assertEqual(srt.build(page), "1\n00:00:00,750 --> 00:00:02,010\nSame keystrokes.\n\n"
+                                          "2\n00:01:01,500 --> 00:01:03,500\nA & B\n")
+        self.assertEqual(srt.stamp(3725.5), "01:02:05,500")
+
+    def test_committed_srt_has_the_disclaimer(self):
+        text = (ROOT / "video/demo.srt").read_text(encoding="utf-8")
+        self.assertIn("medical device", text)
+        self.assertGreater(text.count("-->"), 20)
+
+
 class Steps(unittest.TestCase):
     def test_every_played_scenario_exists_and_marks_are_unique(self):
         text = STEPS.read_text(encoding="utf-8")

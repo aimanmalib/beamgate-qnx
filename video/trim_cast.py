@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Shorten the idle stretches of an asciinema v2 take and move the marks with them.
 
-Usage: python3 video/trim_cast.py IN.cast MARKS.txt OUT.cast OUT-MARKS.json [--idle S]
+Usage: python3 video/trim_cast.py IN.cast MARKS.txt OUT.cast OUT-MARKS.json [--idle S] [--hold S]
 
 Any stretch with no output longer than S seconds (default 1.2) becomes S seconds on screen, so the
 video never shows how long the target took. MARKS.txt lines are "NAME SECONDS" from video/play.sh;
@@ -50,10 +50,13 @@ def main(argv=None):
     ap.add_argument("out_cast")
     ap.add_argument("out_marks")
     ap.add_argument("--idle", type=float, default=1.2)
+    ap.add_argument("--hold", type=float, default=2.0, help="seconds the last screen stays up (renderers stop at the last event)")
     a = ap.parse_args(argv)
     with open(a.cast, encoding="utf-8") as f:
         head, *rows = f.read().splitlines()
     events, moved = shorten([json.loads(r) for r in rows if r.strip()], a.idle)
+    if events and a.hold > 0:
+        events.append([round(events[-1][0] + a.hold, 6), "o", "\u200b"])  # zero-width: keeps the last frame on screen
     with open(a.out_cast, "w", encoding="utf-8") as f:
         f.write(head + "\n" + "".join(json.dumps(e) + "\n" for e in events))
     with open(a.marks, encoding="utf-8") as f:

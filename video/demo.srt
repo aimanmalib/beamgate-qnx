@@ -1,0 +1,223 @@
+1
+00:00:00,750 --> 00:00:02,010
+Same keystrokes.
+
+2
+00:00:02,020 --> 00:00:03,510
+Different architecture.
+
+3
+00:00:03,520 --> 00:00:06,390
+This is an educational simulation of a radiotherapy machine.
+
+4
+00:00:06,400 --> 00:00:08,330
+It is not a medical device.
+
+5
+00:00:09,350 --> 00:00:09,950
+In the 1980s,
+
+6
+00:00:09,550 --> 00:00:14,420
+software in a radiotherapy machine gave patients massive overdoses.
+
+7
+00:00:14,430 --> 00:00:17,920
+The published investigation found two bug classes: an operator
+
+8
+00:00:17,930 --> 00:00:19,540
+edit the treatment setup never saw,
+
+9
+00:00:19,550 --> 00:00:22,040
+and a one-byte counter that rolled over to zero
+
+10
+00:00:22,050 --> 00:00:23,810
+and skipped a safety check.
+
+11
+00:00:24,550 --> 00:00:27,140
+I built the same simulated machine twice.
+
+12
+00:00:27,150 --> 00:00:30,440
+The monolith is one program with one shared setup
+
+13
+00:00:30,450 --> 00:00:31,050
+record.
+
+14
+00:00:31,030 --> 00:00:34,680
+beamgate splits it into separate QNX processes that talk
+
+15
+00:00:34,690 --> 00:00:36,420
+by message passing,
+
+16
+00:00:36,430 --> 00:00:39,410
+and only the interlock may open the beam device.
+
+17
+00:00:40,150 --> 00:00:41,460
+This is a real run on a QNX 8.0
+
+18
+00:00:41,470 --> 00:00:42,070
+target.
+
+19
+00:00:41,710 --> 00:00:43,630
+The operator types an X-ray prescription,
+
+20
+00:00:43,640 --> 00:00:47,550
+confirms it, then changes the mode to electrons.
+
+21
+00:00:47,560 --> 00:00:50,670
+The monolith fires its old copy with no target
+
+22
+00:00:50,680 --> 00:00:51,550
+in the beam.
+
+23
+00:00:51,560 --> 00:00:52,160
+Unsafe.
+
+24
+00:00:51,690 --> 00:00:54,820
+On beamgate, the verify token was for the old
+
+25
+00:00:54,830 --> 00:00:57,970
+prescription, so the interlock blocks the beam.
+
+26
+00:01:00,350 --> 00:01:02,550
+Next, the beam is on and the console process
+
+27
+00:01:02,560 --> 00:01:03,160
+is killed.
+
+28
+00:01:03,120 --> 00:01:04,760
+Its heartbeat stops,
+
+29
+00:01:04,770 --> 00:01:06,810
+and the interlock turns the beam off.
+
+30
+00:01:07,750 --> 00:01:09,990
+Now a process that is not the interlock opens
+
+31
+00:01:10,000 --> 00:01:11,400
+the beam device for writing.
+
+32
+00:01:11,410 --> 00:01:16,130
+The resource manager's open handler refuses it with EPERM.
+
+33
+00:01:16,350 --> 00:01:16,950
+Then the AI adversary.
+
+34
+00:01:16,910 --> 00:01:21,270
+It generates operator sessions with faults inside the setup
+
+35
+00:01:21,280 --> 00:01:21,880
+window.
+
+36
+00:01:21,710 --> 00:01:24,050
+Its shortest find confirms on tick 254.
+
+37
+00:01:24,060 --> 00:01:27,000
+The monolith's counter rolls over,
+
+38
+00:01:27,010 --> 00:01:27,610
+the check is skipped,
+
+39
+00:01:27,520 --> 00:01:30,100
+and the beam fires with the turntable in the
+
+40
+00:01:30,110 --> 00:01:30,710
+wrong position.
+
+41
+00:01:30,640 --> 00:01:32,810
+beamgate blocks it.
+
+42
+00:01:33,550 --> 00:01:36,260
+Of 64 generated scenarios run on QNX,
+
+43
+00:01:36,270 --> 00:01:38,160
+14 are unsafe on the monolith.
+
+44
+00:01:38,170 --> 00:01:40,890
+None are unsafe on beamgate.
+
+45
+00:01:41,550 --> 00:01:44,500
+A static dashboard replays the logs from the QNX
+
+46
+00:01:44,510 --> 00:01:45,680
+runs, tick by tick,
+
+47
+00:01:45,690 --> 00:01:47,770
+in English or Malay.
+
+48
+00:01:48,550 --> 00:01:50,520
+Under the hood: a resource manager with its own
+
+49
+00:01:50,530 --> 00:01:54,660
+open handler, named channels with MsgSend and MsgReply,
+
+50
+00:01:54,670 --> 00:01:55,810
+a timer pulse for the ticks,
+
+51
+00:01:55,820 --> 00:01:58,830
+and a launcher that locks its abilities and drops
+
+52
+00:01:58,840 --> 00:02:01,730
+root before it starts each process.
+
+53
+00:02:02,550 --> 00:02:03,740
+beamgate-qnx.
+
+54
+00:02:03,750 --> 00:02:05,480
+C11, Apache 2.0.
+
+55
+00:02:05,490 --> 00:02:09,360
+The codelab shows how to add your own interlock
+
+56
+00:02:09,370 --> 00:02:11,410
+rule and prove it on QNX.

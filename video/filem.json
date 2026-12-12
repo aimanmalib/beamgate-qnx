@@ -1,0 +1,90 @@
+{
+ "_nota": "Demo video values that change without touching code: length, start of each spoken line (s), caption size, words on screen ({{key}} in video/index.tmpl). Terminal cuts: t*_m = second in the trimmed take (video/work/marks.json after video/trim_cast.py), t*_d = how long it plays. Counts come from results/qnx/RUN-adversary.md (tests/test_video.py keeps them equal).",
+ "tempoh": 135,
+ "sari": {
+  "maks_perkataan": 9,
+  "tanpa": []
+ },
+ "suara": [
+  {
+   "id": "kait",
+   "mula": 0.8
+  },
+  {
+   "id": "sejarah",
+   "mula": 9.4
+  },
+  {
+   "id": "dua",
+   "mula": 24.6
+  },
+  {
+   "id": "lumba",
+   "mula": 40.2
+  },
+  {
+   "id": "bunuh",
+   "mula": 60.4
+  },
+  {
+   "id": "palsu",
+   "mula": 67.8
+  },
+  {
+   "id": "musuh",
+   "mula": 76.4
+  },
+  {
+   "id": "angka",
+   "mula": 93.6
+  },
+  {
+   "id": "papan",
+   "mula": 101.6
+  },
+  {
+   "id": "sambung",
+   "mula": 108.6
+  },
+  {
+   "id": "tutup",
+   "mula": 122.6
+  }
+ ],
+ "teks": {
+  "tajuk": "beamgate-qnx",
+  "kait_a": "Same keystrokes.",
+  "kait_b": "Different architecture.",
+  "lorong_a": "monolith",
+  "lorong_b": "beamgate on QNX",
+  "hasil_a": "UNSAFE no-target",
+  "hasil_b": "BLOCKED token-stale",
+  "penafian": "Educational simulation. Not a medical device.",
+  "sejarah_tajuk": "In the 1980s, radiotherapy software gave patients massive overdoses.",
+  "kelas_a": "An operator edit the treatment setup never saw.",
+  "kelas_b": "A one-byte counter that rolled over to zero and skipped a safety check.",
+  "sumber": "Source: N. Leveson and C. Turner, IEEE Computer, July 1993.",
+  "rakaman": "Recorded run on a QNX 8.0 target",
+  "langkah_lumba": "edit race",
+  "langkah_bunuh": "console killed while the beam is on",
+  "langkah_palsu": "forged write to /dev/beamgate/beam",
+  "langkah_musuh": "AI adversary, shortest find",
+  "t1_m": "1.0",
+  "t1_d": "8.6",
+  "t2_m": "9.85",
+  "t2_d": "6.3",
+  "t3_m": "16.33",
+  "t3_d": "6.9",
+  "t4_m": "23.36",
+  "t4_d": "14.5",
+  "korpus": "64",
+  "rosak_monolith": "14",
+  "rosak_beamgate": "0",
+  "korpus_label": "generated scenarios, run on QNX 8.0",
+  "papan": "Replay dashboard, English and Bahasa Melayu",
+  "url": "github.com/aimanmalib/beamgate-qnx",
+  "lesen": "C11 · Apache-2.0 · codelab in docs/tutorial.md",
+  "kredit": "Recorded on a QNX 8.0 quick-start target (x86_64, QEMU). QNX is a trademark of BlackBerry Limited.",
+  "rosak_senarai": "0,3,8,13,29,34,35,41,42,44,50,53,55,60"
+ }
+}
