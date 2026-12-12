@@ -1,0 +1,163 @@
+{
+ "_note": "The submission form's image gallery, 3:2, in form order; the first card is also the thumbnail. tools/gallery.py renders it. Every line on a terminal card is a line of the file named in its block; a caption may only use numbers that appear in its sources. Edit text here, not in the tool.",
+ "size": [1500, 1000],
+ "caption_max": 119,
+ "term_px": 24,
+ "brand": "beamgate-qnx",
+ "strings": "ui/strings.json",
+ "fonts": {
+  "sans": "ui/fonts/atkinson-hyperlegible-next-latin.woff2",
+  "mono": "ui/fonts/atkinson-hyperlegible-mono-latin.woff2"
+ },
+ "page_viewport": [1240, 1000],
+ "forbid": ["therac", "aecl", "atomic energy of canada"],
+ "mark": {
+  "unsafe": ["UNSAFE", "unsafe on the monolith (legacy): 14"],
+  "safe": ["BLOCKED", "EPERM", "beam-open-denied", "not-interlock", "rx-limit", "unsafe on beamgate: 0"]
+ },
+ "cards": [
+  {
+   "id": "1-replay",
+   "kind": "page",
+   "title": "One operator mistake, two designs",
+   "caption": "The same keystrokes on two designs, replayed from a QNX 8.0 run: the monolith fires an unsafe beam, beamgate holds it.",
+   "hash": "history/edit-race@160",
+   "lang": "en",
+   "clip": ["#tape", ".lanes"],
+   "hide": [".lanes .log-h", ".lanes .log"],
+   "source": "results/qnx/history-edit-race-legacy.jsonl",
+   "source_also": ["results/qnx/history-edit-race-beamgate.jsonl", "results/qnx/RUN-history.md"]
+  },
+  {
+   "id": "2-designs",
+   "kind": "figure",
+   "title": "A monolith, and separate QNX processes",
+   "caption": "Left, one process and one shared setup record. Right, separate QNX processes; only the interlock may open the beam.",
+   "figure": "docs/media/designs.svg",
+   "source": "docs/media/designs.svg"
+  },
+  {
+   "id": "3-history",
+   "kind": "terminal",
+   "title": "Two historical failure classes, on QNX 8.0",
+   "caption": "I rebuilt two known failure classes as operator scenarios. On QNX 8.0 the monolith goes unsafe; beamgate blocks both.",
+   "blocks": [
+    {
+     "log": "results/qnx/RUN-history.md",
+     "pick": ["^- target: ", "^- processes left after the run"]
+    },
+    {
+     "log": "results/qnx/RUN-history.md",
+     "format": "table",
+     "pick": ["^\\| scenario \\| design", "^\\|---", "counter-rollover.scn` \\| beamgate", "counter-rollover.scn` \\| legacy",
+              "edit-race.scn` \\| beamgate", "edit-race.scn` \\| legacy", "normal-e.scn` \\| beamgate",
+              "normal-e.scn` \\| legacy", "normal-x.scn` \\| beamgate", "normal-x.scn` \\| legacy"]
+    }
+   ]
+  },
+  {
+   "id": "4-faults",
+   "kind": "terminal",
+   "title": "Seven faults injected into running processes",
+   "caption": "Faults injected into live QNX 8.0 processes: beamgate blocked all seven and named why. The monolith went unsafe in 4.",
+   "term_px": 22,
+   "blocks": [
+    {
+     "log": "results/qnx/RUN-faults.md",
+     "format": "table",
+     "pick": ["^\\| scenario \\| design", "^\\|---", "console-killed.scn` \\| beamgate", "console-killed.scn` \\| legacy",
+              "dose-a-stall.scn` \\| beamgate", "dose-a-stall.scn` \\| legacy", "dose-b-corrupt.scn` \\| beamgate",
+              "dose-b-corrupt.scn` \\| legacy", "forge-beam.scn` \\| beamgate", "forge-beam.scn` \\| legacy",
+              "interlock-killed.scn` \\| beamgate", "interlock-killed.scn` \\| legacy", "token-expired.scn` \\| beamgate",
+              "token-expired.scn` \\| legacy", "verify-killed.scn` \\| beamgate", "verify-killed.scn` \\| legacy"]
+    }
+   ]
+  },
+  {
+   "id": "5-forged-write",
+   "kind": "terminal",
+   "title": "A forged beam write, refused by the OS",
+   "caption": "The console tries to switch the beam on by itself. The resource manager refuses the open with EPERM; true dose 0.",
+   "blocks": [
+    {
+     "log": "results/qnx/faults-forge-beam-beamgate.jsonl",
+     "pick": ["\"ev\":\"fault\"", "\"ev\":\"forge\"", "\"ev\":\"beam-open-denied\"", "\"ev\":\"block\"", "\"ev\":\"outcome\""]
+    },
+    {
+     "log": "results/qnx/RUN-faults.md",
+     "format": "table",
+     "pick": ["^\\| scenario \\| design", "^\\|---", "forge-beam.scn` \\| beamgate", "forge-beam.scn` \\| legacy"]
+    }
+   ]
+  },
+  {
+   "id": "6-adversary",
+   "kind": "terminal",
+   "title": "An AI adversary looked for unsafe sequences",
+   "caption": "A seeded AI adversary wrote 64 scenarios. 14 were unsafe on the monolith and 0 on beamgate, then all ran on QNX 8.0.",
+   "blocks": [
+    {
+     "log": "results/adversary/REPORT.md",
+     "pick": ["^- scenarios: ", "^- unsafe on the monolith", "^- unsafe on beamgate"]
+    },
+    {
+     "log": "results/adversary/REPORT.md",
+     "format": "table",
+     "after": "^## Outcomes",
+     "pick": ["^\\| design \\|", "^\\|---", "^\\| legacy \\|", "^\\| beamgate \\|"]
+    },
+    {
+     "log": "results/adversary/REPORT.md",
+     "after": "^## Shortest scenario that is unsafe on the monolith",
+     "pick": ["fz1-034.scn`: legacy UNSAFE"]
+    },
+    {
+     "log": "results/qnx/RUN-adversary.md",
+     "pick": ["^- target: "]
+    }
+   ]
+  },
+  {
+   "id": "7-codelab",
+   "kind": "terminal",
+   "title": "Codelab: add a rule, then prove it on QNX",
+   "caption": "The codelab adds a dose limit in config and one rule in C. A dose of 900 is then blocked on QNX 8.0 with rx-limit.",
+   "term_px": 22,
+   "blocks": [
+    {
+     "log": "docs/tutorial.md",
+     "after": "^## 1\\. Put the limit in config",
+     "pick": ["^\\+rx_dose_max = 400$"]
+    },
+    {
+     "log": "docs/tutorial.md",
+     "after": "^## 3\\. Write the rule",
+     "pick": ["^\\+bg_reason bg_rule_rx_limit", "^\\+\\{$", "^\\+    return rx->dose <= cfg->rx_dose_max", "^\\+\\}$",
+              "^\\+        v\\.reason = bg_rule_rx_limit"]
+    },
+    {
+     "log": "docs/tutorial.md",
+     "after": "^## 5\\. Prove it with a scenario",
+     "pick": ["^\\+@0 key dose 900$", "^\\+expect beamgate BLOCKED rx-limit$"]
+    },
+    {
+     "log": "results/qnx/RUN-tutorial.md",
+     "format": "table",
+     "pick": ["^\\| scenario \\| design", "^\\|---", "dose-limit.scn` \\| beamgate", "dose-limit.scn` \\| legacy"]
+    }
+   ]
+  },
+  {
+   "id": "8-bahasa",
+   "kind": "page",
+   "title": "Papan pemuka dalam Bahasa Melayu",
+   "caption": "The dashboard also speaks Bahasa Melayu. Here the forged beam write from the QNX 8.0 run is held and the reason named.",
+   "hash": "faults/forge-beam@40",
+   "lang": "bm",
+   "clip": ["#tape", ".lanes"],
+   "hide": [".lanes .log-h", ".lanes .log"],
+   "source": "results/qnx/faults-forge-beam-beamgate.jsonl",
+   "source_also": ["results/qnx/faults-forge-beam-legacy.jsonl", "results/qnx/RUN-faults.md"]
+  }
+ ]
+}

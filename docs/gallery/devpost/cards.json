@@ -1,0 +1,13 @@
+{
+ "_note": "sha256 of each card page; tools/gallery.py --check compares",
+ "cards": {
+  "1-replay": "13936fa09e44db6a7d977b02686d5f70e7847f0f52787a934c2b017aec6e18fa",
+  "2-designs": "c943c3bffed7388a6e766430b603f2eb8251b6e4a6aaff0e2bf3fcd1baaecda5",
+  "3-history": "deb9ffd8e013cb7559ea97b241f0099ac3cb81dc14417ffff01d05e6d2187c2d",
+  "4-faults": "8752fc40e67eba5d30c67f49e9134b2f40e1399d33026b08017bec9486690604",
+  "5-forged-write": "7307af9f967a2045da3d6911950c848929e2e9e9df43c7990c1298d15b7da855",
+  "6-adversary": "6fb061af4f964628d5cd89dd14f1151b1000ffd9e1a90b4037d8c17dd9a0615c",
+  "7-codelab": "1980424c73976d9020b7bd652fed5b3799b9050164d6871232a29cffd044f396",
+  "8-bahasa": "1875fb1313495d610ff2c6ae0638ca03207b375f16a581c9e558d94003540ee3"
+ }
+}
