@@ -5,7 +5,7 @@
 <p align="center"><img src="https://img.shields.io/badge/licence-Apache--2.0-0b1620" alt="Licence: Apache-2.0"> <img src="https://img.shields.io/badge/language-C11-0b1620" alt="Language: C11"> <img src="https://img.shields.io/badge/target-QNX%208.0-2ec4b6" alt="Target: QNX 8.0"></p>
 
 <p align="center"><b>A radiotherapy interlock lesson you can run: the same keystrokes, two designs</b> · <i>pelajaran interlock radioterapi yang boleh dijalankan, atas QNX 8.0</i><br>
-<a href="#replay-dashboard">Replay dashboard</a> · <a href="#results">Results</a> · <a href="#build-and-run-it">Build and run</a> · <a href="#qnx-connection">QNX connection</a> · <a href="docs/tutorial.md">Codelab</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
+<a href="#replay-dashboard">Replay demo</a> · <a href="#results">Results</a> · <a href="#build-and-run-it">Build and run</a> · <a href="#qnx-connection">QNX connection</a> · <a href="docs/tutorial.md">Codelab</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
 **Educational simulation, not a medical device.** Nothing here is fit for clinical use, and nothing here claims compliance with any standard.
