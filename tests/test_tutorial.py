@@ -72,6 +72,23 @@ class TutorialTest(unittest.TestCase):
         self.assertEqual(len(res.stderr.splitlines()), 2 * len(hist))
         self.assertNotIn("missed", res.stderr)
 
+    def test_the_qnx_run_quoted_in_the_tutorial(self):
+        logs = {}
+        for design in ("beamgate", "legacy"):
+            path = ROOT / "results" / "qnx" / f"tutorial-dose-limit-{design}.jsonl"
+            events = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(events[0]["ev"], "header")
+            self.assertRegex(events[0]["uname"], r"^QNX qnx-target 8\.0\.0 ")
+            logs[design] = events
+        out = {d: next(e for e in evs if e["ev"] == "outcome") for d, evs in logs.items()}
+        self.assertEqual((out["beamgate"]["outcome"], out["beamgate"]["reason"]), ("BLOCKED", "rx-limit"))
+        self.assertEqual(out["legacy"]["outcome"], "DELIVERED")
+        self.assertTrue(all(o["expect"] == "met" for o in out.values()))
+        block = next(e for e in logs["beamgate"] if e["ev"] == "block")
+        self.assertEqual((block["tick"], block["src"]), (12, "interlock"))
+        self.assertNotIn("beam-on", [e["ev"] for e in logs["beamgate"]])
+        self.assertIn("At tick 12", TUTORIAL.read_text(encoding="utf-8"))
+
     def test_the_dashboard_has_words_for_the_new_reason(self):
         strings = json.loads((ROOT / "ui" / "strings.json").read_text(encoding="utf-8"))
         for lang in ("en", "bm"):

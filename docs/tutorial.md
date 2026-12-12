@@ -302,6 +302,8 @@ scripts/qnx-run.sh --tag tutorial scenarios/tutorial/dose-limit.scn
 
 The logs land in `results/qnx/tutorial-dose-limit-*.jsonl`, each starting with the target's `uname -a` and the commit that was run. In the beamgate log, `bg-interlock` refuses the beam request with `rx-limit`, and no other process could have switched the beam on, because the resource manager behind `/dev/beamgate/beam` refuses any other writer.
 
+I ran exactly these steps on the QNX 8.0 target. My logs are committed: [`results/qnx/RUN-tutorial.md`](../results/qnx/RUN-tutorial.md) and `results/qnx/tutorial-dose-limit-{beamgate,legacy}.jsonl`. The commit in their header is my local commit of this patch on top of `93c5eda`; it was not pushed, because the rule is the exercise. At tick 12 the operator presses beam and `bg-interlock` answers `rx-limit`. The monolith built on the same target delivers the dose of 900.
+
 ## 7. Watch it
 
 The replay dashboard plays any run log. The dashboard already has words for `rx-limit` in `ui/strings.json`, in English and Bahasa Melayu. Start it with `bash scripts/ui-serve.sh` and open the address it prints.

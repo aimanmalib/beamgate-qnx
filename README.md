@@ -145,7 +145,7 @@ What exists today:
 
 ## Codelab
 
-[`docs/tutorial.md`](docs/tutorial.md) walks through adding one interlock rule: a prescription may not ask for more dose than a configured limit. You put the limit in `config/rules.conf`, write the rule once in `src/core/rules.c`, let the tests show you the two places you forgot, write a scenario where the operator types 900 by mistake, and run it on both designs on the host and on QNX. You write no QNX-specific code, because the QNX processes call the same rulebook.
+[`docs/tutorial.md`](docs/tutorial.md) walks through adding one interlock rule: a prescription may not ask for more dose than a configured limit. You put the limit in `config/rules.conf`, write the rule once in `src/core/rules.c`, let the tests show you the two places you forgot, write a scenario where the operator types 900 by mistake, and run it on both designs on the host and on QNX. You write no QNX-specific code, because the QNX processes call the same rulebook. I ran the finished codelab on the QNX 8.0 target: beamgate blocks the dose of 900 with `rx-limit` and the monolith delivers it ([`results/qnx/RUN-tutorial.md`](results/qnx/RUN-tutorial.md)).
 
 ## Why no timing numbers
 
