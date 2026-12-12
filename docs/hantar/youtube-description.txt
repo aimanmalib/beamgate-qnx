@@ -1,0 +1,12 @@
+Educational simulation, not a medical device.
+
+beamgate-qnx is a radiotherapy interlock lesson you can run on QNX 8.0. The same operator keystrokes go to two designs: a monolith with one shared setup record, which reproduces two failure classes from the published investigation of 1980s radiotherapy overdoses, and beamgate, the same machine as separate QNX processes where only the interlock may switch the beam on.
+
+In this video, recorded runs on QNX 8.0: the monolith gives an unsafe beam on the edit race while beamgate blocks it with a named rule, a killed process turns the beam off, a forged write to the beam device is refused with EPERM by the resource manager, and the AI adversary searches for unsafe beams on both designs. Recorded on a QNX 8.0 quick-start target image (x86_64, QEMU). Narration is an AI clone of my own voice.
+
+Code (Apache-2.0, C11): https://github.com/aimanmalib/beamgate-qnx
+Codelab: https://github.com/aimanmalib/beamgate-qnx/blob/main/docs/tutorial.md
+Runs on QNX 8.0: https://github.com/aimanmalib/beamgate-qnx/blob/main/results/qnx/RUN.md
+
+Entry in the QNX Global Hackathon 2026, Robotics & Medical.
+QNX is a trademark of BlackBerry Limited.
