@@ -86,6 +86,15 @@ class Steps(unittest.TestCase):
         self.assertEqual(len(marks), len(set(marks)))
         self.assertIn("race", marks)
 
+    def test_scripts_the_steps_run_directly_are_executable_in_git(self):
+        import subprocess  # noqa: PLC0415
+        text = STEPS.read_text(encoding="utf-8")
+        for script in sorted(set(re.findall(r"^(scripts/\S+\.sh)", text, re.M))):
+            mode = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-s", script], capture_output=True, text=True).stdout
+            if mode:  # not tracked yet (e.g. a fresh export): the file mode on disk decides
+                self.assertTrue(mode.startswith("100755"), script)
+            self.assertTrue((ROOT / script).stat().st_mode & 0o111, script)
+
     def test_steps_name_no_lab_host(self):
         text = STEPS.read_text(encoding="utf-8")
         self.assertNotRegex(text, r"ssh\s+-F|@\w+\.\w+|makmal")
