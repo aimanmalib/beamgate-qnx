@@ -26,6 +26,8 @@ CONFIG = GALLERY / "gallery.json"
 GAP = "…"
 TIMING = re.compile(r"[0-9] ?(ms|µs|us|ns)\b|[0-9]+(\.[0-9]+)? ?(seconds|secs)\b|\"(elapsed|duration|wall_?time|latency)\"")
 MAX_BYTES = 5 * 1024 * 1024
+# Names of the historical product and its maker stay off every card (third-party marks; README only).
+FORBID = re.compile(r"therac|aecl|atomic energy of canada", re.I)
 KINDS = ("terminal", "figure", "page")
 SEPARATOR = re.compile(r"^\|[-:| ]+\|$")
 
@@ -90,7 +92,7 @@ def validate(cfg):
     cards = cfg["cards"]
     if not 6 <= len(cards) <= 8:
         raise GalleryError(f"{len(cards)} cards; the set has 6 to 8")
-    forbid = re.compile("|".join(re.escape(w) for w in cfg["forbid"]), re.I)
+    forbid = FORBID
     seen = set()
     for c in cards:
         cid = c["id"]

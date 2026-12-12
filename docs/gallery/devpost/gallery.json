@@ -10,7 +10,6 @@
   "mono": "ui/fonts/atkinson-hyperlegible-mono-latin.woff2"
  },
  "page_viewport": [1240, 1000],
- "forbid": ["therac", "aecl", "atomic energy of canada"],
  "mark": {
   "unsafe": ["UNSAFE", "unsafe on the monolith (legacy): 14"],
   "safe": ["BLOCKED", "EPERM", "beam-open-denied", "not-interlock", "rx-limit", "unsafe on beamgate: 0"]
