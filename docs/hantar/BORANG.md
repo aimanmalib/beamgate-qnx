@@ -20,7 +20,7 @@ This sheet follows steps 1 and 2 of the QNX Global Hackathon form on Devpost. Lo
 | 2.2 | Built with (required) | 25 tags | `HANTAR.md`, section "Built with" |
 | 2.3 | "Try it out" links | URLs | `HANTAR.md`, section "Links": the repository and the tutorial |
 | 2.4 | Image gallery | JPG, PNG or GIF, 5 MB, 3:2, 15 images | The 8 PNG files in `docs/gallery/devpost/` (1500 x 1000), in the order below, captions below |
-| 2.5 | Demo video URL (required) | YouTube only, public | The video link in `HANTAR.md` "Links", once the video is public |
+| 2.5 | Demo video URL (required) | YouTube only, public | https://youtu.be/lpn6esb0QEg (the same link as `HANTAR.md` "Links" and the README) |
 
 Gallery captions. Captions over 119 characters did not fit on a draft of this form, so each one is 119 or fewer.
 Every card carries the line "Educational simulation, not a medical device." The cards are built by

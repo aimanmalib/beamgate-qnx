@@ -2,8 +2,11 @@
 
 All notable changes, newest first. Counts come from `results/`.
 
-## Unreleased
+## 1.0.0
 
+The QNX Global Hackathon 2026 submission.
+
+- Demo video linked from the README and the submission text: https://youtu.be/lpn6esb0QEg
 - Submission gallery (decision 0011): eight 3:2 cards built from committed results by `tools/gallery.py`; `docs/hantar/BORANG.md` lists them with their captions.
 - Pre-release audit (decision 0010): whole history checked for QNX files, timing figures and machine paths; the video tool's narration settings are no longer tracked.
 - Replay dashboard in `ui/`: both designs on one tick axis, beam lamps, processes, event log, scenario file and run record; English and Bahasa Melayu.

@@ -115,3 +115,19 @@ class HantarRules(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+VIDEO = re.compile(r"https://(?:youtu\.be/|www\.youtube\.com/watch\?v=)[A-Za-z0-9_-]{11}\b")
+
+
+class VideoLink(unittest.TestCase):
+    """README and HANTAR.md point at one demo video, the same link in both."""
+
+    def test_one_video_link_shared_by_readme_and_hantar(self):
+        readme = set(VIDEO.findall((ROOT / "README.md").read_text(encoding="utf-8")))
+        hantar = set(VIDEO.findall(HANTAR.read_text(encoding="utf-8")))
+        self.assertEqual(len(readme), 1, readme)
+        self.assertEqual(readme, hantar)
+
+    def test_no_video_placeholder_left(self):
+        self.assertNotIn("link is added here", HANTAR.read_text(encoding="utf-8"))
