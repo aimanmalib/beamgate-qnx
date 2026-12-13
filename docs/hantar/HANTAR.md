@@ -43,19 +43,16 @@ QNX 8.0 target.
 
 ## What it does
 
-beamgate-qnx is a small simulator of a radiotherapy machine with two designs that read the same scenario
-files. A scenario is a text file of operator keystrokes and injected faults, timed in simulation ticks, with
-the expected outcome for each design.
+beamgate-qnx simulates a radiotherapy machine in two designs that read the same scenario files: operator
+keystrokes and faults, timed in simulation ticks.
 
-- **The monolith** is one process with one shared setup record and a tick-driven task loop. I wrote it from
-  the published report to reproduce two failure classes: an edit that lands after the setup check, and an
-  8-bit counter that wraps to zero so the check is skipped.
+- **The monolith** is one process with one shared setup record. I wrote it from the published report to
+  reproduce two failure classes: an edit that lands after the setup check, and an 8-bit counter that wraps
+  to zero so the check is skipped.
 - **beamgate** is the same machine as separate QNX processes that talk only through messages. The
-  simulated hardware is a resource manager, `/dev/beamgate/beam` is a file, and only the interlock process
-  may open it for writing.
+  simulated hardware is a resource manager, and only the interlock may open `/dev/beamgate/beam` for writing.
 
-A physics check in the simulated machine, not the interlock rules, decides whether a beam was unsafe (no
-target, wrong position, magnets not settled, moving turntable, or overdose).
+A physics check, not the interlock rules, decides whether a beam was unsafe.
 
 On QNX 8.0 I made 152 recorded runs of 76 scenarios. beamgate gave an unsafe beam in 0 of its 76 runs.
 The monolith gave an unsafe beam in 20 of 75 (the codelab scenario is not counted here):
@@ -66,91 +63,53 @@ The monolith gave an unsafe beam in 20 of 75 (the codelab scenario is not counte
 | Injected faults: killed, stalled and corrupt processes, a forged beam write, an expired token | 4 of 7 | 0 of 7 |
 | AI adversary, seed 1 | 14 of 64 | 0 of 64 |
 
-On the two historical failure classes, beamgate blocks with a named rule: `token-stale` for the edit after
-verification, and `hw-moving` for the wrapped counter case. When the console process tries to switch the
-beam on by itself, the resource manager refuses the open with `EPERM` and the log records the pid it
-refused. Every QNX outcome matches the host run of the same scenario.
+beamgate blocks the two historical failure classes with named rules, `token-stale` and `hw-moving`. When
+the console tries to switch the beam on by itself, the resource manager refuses the open with `EPERM`.
+Every QNX outcome matches the host run of the same scenario.
 
-The **AI adversary** searches for unsafe beams on its own. A seeded fuzzer writes new operator sequences
-and faults, and an optional language-model path proposes scenarios through a schema check and the C parser.
-Each one is replayed on both designs. Seed 1 wrote 64 scenarios; the committed corpus comes from the fuzzer.
-
-A **replay dashboard** plays the recorded QNX runs, both designs on one tick axis, in English and Bahasa
-Melayu. It is a static page with no network access and no decisions of its own.
+The **AI adversary** is a seeded fuzzer that writes new operator sequences and faults and replays each on
+both designs. A **replay dashboard** plays the recorded QNX runs in English and Bahasa Melayu.
 
 ## How I built it
 
-C11 for everything that runs on the target. Every safety rule lives once, in `src/core/rules.c`, in
-portable C that counts simulation ticks and never reads a wall clock. The QNX processes call it, the host
-harness calls it, and the tests call it. Rule limits live in `config/rules.conf` and the restart policy per
-role in `config/roles.conf`.
+C11 for everything on the target. Every safety rule lives once, in `src/core/rules.c`, and counts
+simulation ticks, never a wall clock. Rule limits live in `config/rules.conf`.
 
-The host gate builds the core with gcc, C11 and warnings as errors, then runs a Python `unittest` suite that
-drives C test binaries. Sabotage tests build broken copies (a rule removed, the counter bug fixed, the
-heartbeat rule switched off) and check that the scenarios and the adversary notice. GitHub Actions runs the
-host gate on every push. No QNX software runs in CI.
-
-Runs on the target use three scripts: `qnx-sync.sh` sends the committed tree with `git archive` over SSH,
-`qnx-build.sh` runs `make qnx` with the target's own clang, and `qnx-run.sh` plays scenarios. Each log
-starts with the target's `uname -a` and the commit that ran. Host tests replay every recorded scenario and
-require the QNX event stream to match.
+Sabotage tests build broken copies (a rule removed, the counter bug fixed) and check that the scenarios
+and the adversary notice. GitHub Actions runs the host gate on every push, and host tests require each
+recorded QNX event stream to match.
 
 ## QNX connection
 
-beamgate is designed around QNX features, not only compiled for QNX:
-
-- **Resource manager.** `bg-hw` (`src/qnx/bg_hw.c`) registers `/dev/beamgate/status`, `setup` and `beam`
-  with `resmgr_attach`. Its `io_open` handler refuses to open `beam` for writing with `EPERM` unless the
-  caller is the interlock. When the interlock's connection closes, `close_ocb` drops the beam.
-- **Message passing.** The roles find each other with `name_attach` and `name_open` and talk with
-  `MsgSend` and `MsgReply`. `TimerTimeout` bounds every send.
-- **Process abilities.** `bg-launch` (`src/qnx/bg_launch.c`) starts as root, allows only the `pathspace`
-  ability to non-root processes with `procmgr_ability`, denies the others it does not need, locks them and
-  drops to the calling user before it starts any role.
-- **Supervision.** A dead role is reported to the interlock at once and counts as beam off. A
-  `timer_create` pulse paces the ticks.
-- **Real faults.** On QNX a killed process gets a real `SIGKILL`, and the forged beam write is a real
-  `open` that the resource manager refuses.
+- **Resource manager.** `bg-hw` registers `/dev/beamgate/*` with `resmgr_attach`; its `io_open` handler
+  refuses a write open of `beam` unless the caller is the interlock.
+- **Message passing.** Roles find each other with `name_attach` and talk with `MsgSend` and `MsgReply`.
+- **Process abilities.** `bg-launch` uses `procmgr_ability` to keep only what the roles need, then drops root.
+- **Supervision.** A dead role counts as beam off at once. A `timer_create` pulse paces the ticks.
 
 ## Challenges I ran into
 
-- Making two transports agree. The host harness runs every role in one process; on QNX they are six
-  processes. I moved the role logic into shared state machines (`src/core/roles.c`) and walk the roles in a
-  fixed order each tick, so both produce the same event stream line for line where no process dies.
-- A dead process is noticed sooner on QNX, because `bg-launch` tells the interlock at once instead of
-  waiting for a stale heartbeat. In one adversary scenario this changes the named reason while the outcome
-  stays the same. I recorded it rather than hide it (`docs/decisions/0007-ai-adversary.md`).
-- The QNX licence does not allow publishing benchmark results, so every log counts simulation ticks and the
-  repository publishes no timing figures.
-- The target is shared, so every run records the pids it starts, kills only those, and checks that the
-  target did not reboot mid-run.
+- Making two transports agree. The host runs every role in one process; QNX runs six. I moved the role
+  logic into shared state machines, so both produce the same event stream where no process dies.
+- The QNX licence does not allow publishing benchmark results, so the repository publishes no timing figures.
 
 ## Accomplishments that I'm proud of
 
-- One rulebook. No safety rule is written twice.
-- The monolith is honest. It is not unsafe in every scenario: when the verify process dies, the whole
-  program stops with it, so no beam is given, by accident. The tables report what happened.
-- A codelab that adds a real interlock rule, tested by the host gate and run on QNX 8.0.
+One rulebook, with no rule written twice, and an honest monolith: the tables report what happened.
 
 ## What I learned
 
-Separation alone does not make a design safe. What helped most was a narrow rule for who may switch the
-beam on, enforced by the operating system at `open`, plus a judge (the physics check) that does not share
-the interlock's assumptions.
+Separation alone is not safety. What helped most was a narrow rule for who may switch the beam on,
+enforced by the OS at `open`, judged by a physics check.
 
 ## What's next
 
-More fault types for the adversary (message loss and reordering), an aarch64 target, and a classroom
-worksheet that pairs each failure class with the scenario that shows it.
+Message loss and reordering for the adversary, an aarch64 target, and a classroom worksheet.
 
 ## Limitations
 
-- A teaching simulator. There is no real hardware, no real dose physics and no clinical meaning in any
-  number it prints. It shows that one design refuses specific failure classes in specific scenarios; it
-  does not prove a system safe.
-- QNX results come from one target: the QNX 8.0 quick-start target image for x86_64 in QEMU.
-- The fuzzer only knows the scenario grammar. Bugs outside it are not searched.
-- No timing, latency or jitter figures, by design.
+A teaching simulator with no real hardware or dose physics. It does not prove a system safe. QNX results come from one target, the
+QNX 8.0 quick-start image for x86_64 in QEMU.
 
 ## How it meets the judging criteria
 

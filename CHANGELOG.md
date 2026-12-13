@@ -6,6 +6,7 @@ All notable changes, newest first. Counts come from `results/`.
 
 The QNX Global Hackathon 2026 submission.
 
+- Submission description shortened from 1383 to 849 words (decision 0012); disclaimer, credit, counts and judging criteria unchanged.
 - Demo video linked from the README and the submission text: https://youtu.be/lpn6esb0QEg
 - Submission gallery (decision 0011): eight 3:2 cards built from committed results by `tools/gallery.py`; `docs/hantar/BORANG.md` lists them with their captions.
 - Pre-release audit (decision 0010): whole history checked for QNX files, timing figures and machine paths; the video tool's narration settings are no longer tracked.
