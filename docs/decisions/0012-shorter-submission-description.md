@@ -1,4 +1,4 @@
-# 0012 — A shorter submission description
+# 0012: A shorter submission description
 
 Status: accepted (`docs/hantar/HANTAR.md`, between the `huraian mula` and `huraian akhir` markers)
 
