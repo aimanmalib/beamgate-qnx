@@ -25,6 +25,8 @@ Robotics & Medical. Bonus prize this entry fits: Best Codelab / Tutorial.
 - Tutorial (codelab): https://github.com/aimanmalib/beamgate-qnx/blob/main/docs/tutorial.md
 - Runs on QNX 8.0: https://github.com/aimanmalib/beamgate-qnx/blob/main/results/qnx/RUN.md
 - Video (YouTube): https://youtu.be/lpn6esb0QEg
+- Replay demo (static, hosted): https://aimanmalib.github.io/beamgate-qnx/
+- Slides (PDF): https://github.com/aimanmalib/beamgate-qnx/blob/main/docs/deck.pdf
 
 ## About the project
 

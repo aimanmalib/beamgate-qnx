@@ -185,6 +185,28 @@ class ReadmeHistory(unittest.TestCase):
         self.assertIsNone(re.search(r"aecl|atomic energy of canada", self.text, re.I))
 
 
+class HeroLinks(unittest.TestCase):
+    """The first lines of the README reach the video, the slides and the hosted replay."""
+
+    PAGES = "https://aimanmalib.github.io/beamgate-qnx/"
+
+    def test_readme_hero_links_video_slides_and_replay(self):
+        top = "\n".join((ROOT / "README.md").read_text(encoding="utf-8").splitlines()[:25])
+        self.assertRegex(top, r"youtu\.be/[A-Za-z0-9_-]{11}")
+        self.assertRegex(top, r"\b\d+ s\b")
+        self.assertIn('href="docs/deck.pdf"', top)
+        self.assertIn(self.PAGES, top)
+        self.assertTrue((ROOT / "docs" / "deck.pdf").is_file())
+
+    def test_hantar_links_list_replay_and_slides(self):
+        links = HANTAR.read_text(encoding="utf-8").split("## Links", 1)[1].split("\n## ", 1)[0]
+        self.assertIn(self.PAGES, links)
+        self.assertIn("/blob/main/docs/deck.pdf", links)
+        borang = (ROOT / "docs" / "hantar" / "BORANG.md").read_text(encoding="utf-8")
+        row = next(line for line in borang.splitlines() if "Try it out" in line)
+        self.assertIn(self.PAGES, row)
+
+
 if __name__ == "__main__":
     unittest.main()
 
