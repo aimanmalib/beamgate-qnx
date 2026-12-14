@@ -8,23 +8,21 @@
 ▶︎ <a href="https://youtu.be/lpn6esb0QEg"><b>Demo video, 2 min 15 s</b></a> · <a href="#replay-dashboard">Replay demo</a> · <a href="#results">Results</a> · <a href="#build-and-run-it">Build and run</a> · <a href="#qnx-connection">QNX connection</a> · <a href="docs/tutorial.md">Codelab</a> · <a href="#bahasa-melayu">Bahasa Melayu</a><br>
 Built in Malaysia by <a href="https://aimanmalib.com">Aiman Malib</a> · <a href="https://sasateguh.com">Sasa Teguh</a> for the QNX Global Hackathon 2026</p>
 
-**Educational simulation, not a medical device.** Nothing here is fit for clinical use, and nothing here claims compliance with any standard.
-
-One set of scenarios, 2 designs on the same QNX 8.0 target, and exactly 1 process that may switch the beam on.
+**Educational simulation, not a medical device.** One set of scenarios, 2 designs on the same QNX 8.0 target, and exactly 1 process that may switch the beam on.
 
 <p align="center"><img src="docs/media/designs.svg" width="860" alt="Left: the monolith, one process where every task shares one setup record. Right: beamgate, separate QNX processes where only the interlock may switch the beam on."></p>
 
 ## Judges in 2 minutes
 
-1. Read the picture above. The left design is one program with shared state. The right design splits the same machine into separate QNX processes.
-2. Both designs get the same operator scenarios. A scenario is a text file of keystrokes and injected faults, timed in simulation ticks.
-3. Open the [replay dashboard](#replay-dashboard): `bash scripts/ui-serve.sh`, then the address it prints. Press Play on `edit-race`. At tick 20 the monolith's lamp turns red and beamgate's turns teal, with the rule that fired.
-4. Read the [results](#results). Every count there comes from a log in `results/` that starts with the QNX target's `uname -a` and the commit that ran.
-5. Run `bash scripts/gerbang-ujian.sh` on any Linux machine to build the portable core and run the host tests.
+- **1.** Read the picture above. The left design is one program with shared state. The right design splits the same machine into separate QNX processes.
+- **2.** Both designs get the same operator scenarios. A scenario is a text file of keystrokes and injected faults, timed in simulation ticks.
+- **3.** Open the [replay dashboard](#replay-dashboard): `bash scripts/ui-serve.sh`, then the address it prints. Press Play on `edit-race`. At tick 20 the monolith's lamp turns red and beamgate's turns teal, with the rule that fired.
+- **4.** Read the [results](#results). Every count there comes from a log in `results/` that starts with the QNX target's `uname -a` and the commit that ran.
+- **5.** Run `bash scripts/gerbang-ujian.sh` on any Linux machine to build the portable core and run the host tests.
 
 ## Why
 
-In the 1980s a radiotherapy machine gave several patients massive overdoses. The investigation by Leveson and Turner traced the deaths to software: tasks that shared one setup record without protection, a setup check that an operator edit could slip past, a one-byte counter that wrapped to zero and skipped a safety check, and no independent hardware interlock to catch any of it.
+Between June 1985 and January 1987 the Therac-25, a computer-controlled radiotherapy machine, massively overdosed six people. Leveson and Turner's investigation (IEEE Computer, 1993) traced the accidents to software: tasks that shared one setup record without protection, a setup check that a fast operator edit could slip past, a one-byte counter that wrapped to zero and skipped a safety check, and no independent hardware interlock to catch any of it.
 
 These lessons are taught with slides. I wanted a system you can run, break and fix. beamgate-qnx rebuilds the failure classes in a small, honest simulator and then shows a different design refusing them, using the tools QNX gives every developer: separate address spaces, message passing, resource managers and process abilities.
 
@@ -165,6 +163,7 @@ The QNX licence terms do not allow publishing benchmark results. So this reposit
 
 ## Limits
 
+- Nothing here is fit for clinical use, and nothing here claims compliance with any standard.
 - This is a teaching simulator. There is no real hardware, no real dose physics and no clinical meaning in any number it prints.
 - It shows that a design refuses specific failure classes in specific scenarios. It does not prove a system safe.
 - QNX results come from one QEMU target. CI runs host tests only, because no QNX software runs in CI.

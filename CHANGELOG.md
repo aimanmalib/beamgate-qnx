@@ -2,6 +2,10 @@
 
 All notable changes, newest first. Counts come from `results/`.
 
+## Unreleased
+
+- The README and the submission text name the historical case in one sourced paragraph (decision 0013); the maker is named nowhere, and the video, slides, dashboard and gallery stay without it.
+
 ## 1.0.0
 
 The QNX Global Hackathon 2026 submission.

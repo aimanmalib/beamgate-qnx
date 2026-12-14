@@ -3,7 +3,8 @@
 
 Every count in HANTAR.md is recomputed here from results/qnx/RUN-<tag>.md, so a new run that changes
 an outcome turns this test red until the text is updated. The text must also carry the disclaimer,
-name the category, link only to files that exist, and name no historical product or maker.
+name the category, link only to files that exist, and name the historical case only in its one
+sourced paragraph (decision 0013); the maker is named nowhere.
 """
 import re
 import unittest
@@ -16,6 +17,15 @@ RUNS = ROOT / "results/qnx"
 ROW = re.compile(r"^\| `(?P<scn>[^`]+)` \| (?P<design>legacy|beamgate) \| (?P<outcome>[A-Z]+)\b")
 REPO_LINK = re.compile(r"https://github\.com/aimanmalib/beamgate-qnx/blob/main/([^\s)]+)")
 SETS = ("history", "faults", "adversary")
+README = ROOT / "README.md"
+# The one paragraph that names the historical case (decision 0013), verbatim in README.md and HANTAR.md.
+HISTORY = (
+    "Between June 1985 and January 1987 the Therac-25, a computer-controlled radiotherapy machine, "
+    "massively overdosed six people. Leveson and Turner's investigation (IEEE Computer, 1993) traced the "
+    "accidents to software: tasks that shared one setup record without protection, a setup check that a "
+    "fast operator edit could slip past, a one-byte counter that wrapped to zero and skipped a safety "
+    "check, and no independent hardware interlock to catch any of it."
+)
 
 
 def rows(tag):
@@ -93,8 +103,14 @@ class HantarRules(unittest.TestCase):
         self.assertIn("Robotics & Medical", self.yt)
 
     def test_no_historical_product_or_maker(self):
-        for body in (self.text, self.yt):
-            self.assertIsNone(re.search(r"therac|aecl|atomic energy of canada", body, re.I))
+        # The case is named once, in the first Inspiration paragraph, as a sourced historical reference
+        # (decision 0013). The maker is named nowhere, and the video description names neither.
+        self.assertIsNone(re.search(r"therac|aecl|atomic energy of canada", self.yt, re.I))
+        self.assertIsNone(re.search(r"aecl|atomic energy of canada", self.text, re.I))
+        first = self.text.split("## Inspiration\n\n", 1)[1].split("\n\n", 1)[0]
+        self.assertEqual(first, HISTORY)
+        self.assertIsNone(re.search(r"therac", self.text.replace(HISTORY, ""), re.I))
+
 
     def test_no_timing_figures(self):
         for body in (self.text, self.yt):
@@ -111,6 +127,23 @@ class HantarRules(unittest.TestCase):
             self.assertTrue((ROOT / path).exists(), path)
         for name in re.findall(r"`((?:qnx-(?:sync|build|run))\.sh)`", self.text):
             self.assertTrue((ROOT / "scripts" / name).exists(), name)
+
+
+class ReadmeHistory(unittest.TestCase):
+    def setUp(self):
+        self.text = README.read_text(encoding="utf-8")
+
+    def test_first_prose_paragraph_is_the_historical_case(self):
+        # Headings, HTML, lists, tables and the bold disclaimer line are not prose. The paragraph sits below the
+        # first screen, which keeps to short sentences (decision 0013).
+        skip = ("<", "#", "**Educational", "!", "|", "-", "```")
+        prose = [p.strip() for p in re.split(r"\n\s*\n", self.text) if p.strip() and not p.lstrip().startswith(skip)]
+        self.assertEqual(prose[0], HISTORY)
+        self.assertIn("## Why\n\n" + HISTORY + "\n", self.text)
+        self.assertNotIn("In the 1980s a radiotherapy machine", self.text)
+
+    def test_no_maker_named(self):
+        self.assertIsNone(re.search(r"aecl|atomic energy of canada", self.text, re.I))
 
 
 if __name__ == "__main__":

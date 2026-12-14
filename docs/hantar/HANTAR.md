@@ -33,10 +33,7 @@ Robotics & Medical. Bonus prize this entry fits: Best Codelab / Tutorial.
 
 ## Inspiration
 
-In the 1980s a radiotherapy machine gave several patients massive overdoses. The investigation by Leveson
-and Turner (IEEE Computer, 1993) traced the deaths to software: tasks that shared one setup record without
-protection, a setup check that a fast operator edit could slip past, a one-byte counter that wrapped to zero
-and skipped a safety check, and no independent hardware interlock to catch any of it.
+Between June 1985 and January 1987 the Therac-25, a computer-controlled radiotherapy machine, massively overdosed six people. Leveson and Turner's investigation (IEEE Computer, 1993) traced the accidents to software: tasks that shared one setup record without protection, a setup check that a fast operator edit could slip past, a one-byte counter that wrapped to zero and skipped a safety check, and no independent hardware interlock to catch any of it.
 
 These lessons are usually taught with slides. I wanted a system you can run, break and fix, on a real
 QNX 8.0 target.
