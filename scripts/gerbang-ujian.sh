@@ -6,4 +6,5 @@ cd "$(dirname "$0")/.."
 
 for f in scripts/*.sh; do bash -n "$f"; done
 make -s host
+python3 tools/pages_site.py --check
 python3 -m unittest discover -s tests -t . -v 2>&1 | tail -n 5

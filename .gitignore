@@ -11,3 +11,6 @@ __pycache__/
 /video/.hyperframes/
 # Narration settings for the private video tool stay local.
 /video/garis.json
+
+# Static replay site built by tools/pages_site.py (published by the pages workflow, never committed)
+/_site/

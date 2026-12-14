@@ -56,6 +56,8 @@ The dashboard replays the recorded QNX runs, both designs on one tick axis. Pick
 bash scripts/ui-serve.sh       # serves this folder on 127.0.0.1:8000; open http://127.0.0.1:8000/ui/
 ```
 
+A hosted copy of this static page replays the same committed logs: https://aimanmalib.github.io/beamgate-qnx/ (no QNX software runs on the server).
+
 It is a static page with no build step and no network access. It makes no decisions: the C core decided everything during the run, and the page only replays the events. `tools/ui_shots.py` drives it in Chromium and in WebKit at iPhone 13 and 320 px widths, pressing through the demo path; the screenshots here come from it. `docs/decisions/0008-replay-dashboard-and-codelab.md` records the design.
 
 <p align="center"><img src="docs/media/ui-iphone.png" width="300" alt="Replay dashboard on a phone, forge-beam fault scenario"></p>
