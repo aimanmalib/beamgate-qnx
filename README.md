@@ -149,7 +149,7 @@ What exists today:
 
 ## Why no timing numbers
 
-The QNX licence terms do not allow publishing benchmark results. So this repository publishes no timing, latency or jitter figures for QNX, and every log counts simulation ticks instead of time. What it shows is behaviour: which design gives an unsafe beam, which one refuses it, and the rule that fired.
+QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). Every figure here is for beamgate's own code. Every log counts simulation ticks instead of time. What it shows is behaviour: which design gives an unsafe beam, which one refuses it, and the rule that fired.
 
 ## Tests
 
@@ -159,7 +159,7 @@ The QNX licence terms do not allow publishing benchmark results. So this reposit
 
 - C11 for target code. `src/core/` is portable C, counts simulation ticks and never reads a wall clock.
 - Values that change (restart policy, rule limits, UI text) live in `config/` and `ui/strings.json`, not in code.
-- No timing numbers are published for QNX. The licence terms do not allow publishing benchmark results, so results are counts of scenario outcomes in simulation ticks.
+- QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). Every figure here is for beamgate's own code. Results are counts of scenario outcomes in simulation ticks.
 
 ## Limits
 

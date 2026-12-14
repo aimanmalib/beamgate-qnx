@@ -89,7 +89,7 @@ recorded QNX event stream to match.
 
 - Making two transports agree. The host runs every role in one process; QNX runs six. I moved the role
   logic into shared state machines, so both produce the same event stream where no process dies.
-- The QNX licence does not allow publishing benchmark results, so the repository publishes no timing figures.
+- QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). Every figure here is for beamgate's own code.
 
 ## Accomplishments that I'm proud of
 

@@ -117,6 +117,19 @@ class HantarCounts(unittest.TestCase):
             self.assertNotIn("penyerang ai", body, rel)
 
 
+    def test_licence_line_quotes_forum_45882(self):
+        # The organiser forbids evaluations of QNX's own software only; the figures here are for our own code.
+        line = ("QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). "
+                "Every figure here is for beamgate's own code.")
+        hantar = HANTAR.read_text(encoding="utf-8")
+        challenges = hantar[hantar.index("## Challenges I ran into"):]
+        challenges = challenges[:challenges.index("\n## ", 1)]
+        self.assertIn(line, " ".join(challenges.split()))
+        readme = " ".join(README.read_text(encoding="utf-8").split())
+        self.assertGreaterEqual(readme.count(line), 2)
+        for body in (hantar, readme):
+            self.assertNotIn("benchmark", body.lower())
+
 class HantarRules(unittest.TestCase):
     def setUp(self):
         self.text = HANTAR.read_text(encoding="utf-8")
