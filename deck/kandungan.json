@@ -1,0 +1,204 @@
+{
+ "_note": "Deck source. The shared deck build tool prints docs/deck.pdf from this file. Every number on a slide must appear in a file under `sumber`. Images are paths relative to this folder. The historical case and its maker are not named on slides; README.md cites the report.",
+ "tajuk": "beamgate-qnx",
+ "bahasa": "en",
+ "label": "beamgate-qnx, QNX Global Hackathon 2026",
+ "sumber": [
+  "README.md",
+  "results/adversary/REPORT.md"
+ ],
+ "tema": [
+  "deck/tema.css"
+ ],
+ "slaid": [
+  {
+   "id": "cover",
+   "jenis": "kulit",
+   "tajuk": "beamgate-qnx",
+   "lead": "A radiotherapy interlock lesson you can run: the same keystrokes, two designs, on QNX 8.0.",
+   "kaki": [
+    "Educational simulation, not a medical device.",
+    "Category: Robotics & Medical. Built in Malaysia by Aiman Malib.",
+    "Video: https://youtu.be/lpn6esb0QEg",
+    "Code: https://github.com/aimanmalib/beamgate-qnx"
+   ],
+   "permukaan": "gelap"
+  },
+  {
+   "id": "problem",
+   "jenis": "petikan",
+   "tajuk": "The failure class",
+   "kriteria": "Potential Impact",
+   "kiri": {
+    "sumber": "Shared state",
+    "teks": "Tasks share one setup record. An operator edit lands after the setup check, and an 8-bit counter wraps to zero so the check is skipped.",
+    "nada": "lama"
+   },
+   "kanan": {
+    "sumber": "What I built",
+    "teks": "These lessons are taught with slides. I wanted a system you can run, break and fix, with a design that refuses the same failures.",
+    "nada": "kini"
+   },
+   "permukaan": "gelap"
+  },
+  {
+   "id": "designs",
+   "jenis": "gambar",
+   "tajuk": "Two designs, one set of scenarios",
+   "kriteria": "Design",
+   "lead": "The same keystrokes and faults go to one shared-state process and to separate QNX processes.",
+   "gambar": "../docs/media/designs.svg",
+   "kapsyen": "Left: the monolith. Right: beamgate, where only the interlock may switch the beam on.",
+   "permukaan": "gelap"
+  },
+  {
+   "id": "qnx",
+   "jenis": "langkah",
+   "tajuk": "Each role is its own QNX process",
+   "kriteria": "Technological Implementation",
+   "poin": [
+    "bg-console sends keystrokes with MsgSend. bg-verify reads the machine through devctl and issues setup tokens.",
+    "Every safety rule lives once, in src/core/rules.c. The QNX processes and the host tests call the same code."
+   ],
+   "langkah": [
+    {
+     "nama": "bg-interlock",
+     "kecil": "The only writer of /dev/beamgate/beam",
+     "utama": true
+    },
+    {
+     "nama": "bg-hw",
+     "kecil": "Resource manager; io_open refuses every other writer"
+    },
+    {
+     "nama": "bg-launch",
+     "kecil": "Locks abilities with procmgr_ability, restarts by policy"
+    }
+   ],
+   "permukaan": "gelap"
+  },
+  {
+   "id": "results",
+   "jenis": "angka",
+   "tajuk": "Results on QNX 8.0",
+   "kriteria": "Technological Implementation",
+   "angka": [
+    {
+     "nilai": "2 of 4",
+     "label": "history scenarios unsafe on the monolith; beamgate 0"
+    },
+    {
+     "nilai": "4 of 7",
+     "label": "injected faults unsafe on the monolith; beamgate 0"
+    },
+    {
+     "nilai": "14 of 64",
+     "label": "seeded adversary scenarios unsafe on the monolith; beamgate 0"
+    },
+    {
+     "nilai": "151 of 152",
+     "label": "QNX runs met their expected outcome"
+    }
+   ],
+   "kaki": [
+    "Counts of scenario outcomes from the committed logs in results/. No times."
+   ],
+   "permukaan": "gelap"
+  },
+  {
+   "id": "dashboard",
+   "jenis": "gambar",
+   "tajuk": "Replay the recorded runs",
+   "kriteria": "Design",
+   "lead": "Both designs on one tick axis, in English and Bahasa Melayu.",
+   "gambar": "../docs/media/ui-desktop.png",
+   "kapsyen": "End of edit-race: the monolith gives an unsafe beam, beamgate holds it",
+   "permukaan": "gelap"
+  },
+  {
+   "id": "adversary",
+   "jenis": "biasa",
+   "tajuk": "A seeded adversary hunts for unsafe beams",
+   "kriteria": "Innovation & AI Creativity",
+   "lead": "A seeded fuzzer, with an optional language-model path, writes new operator sequences that try to cause an unsafe beam.",
+   "poin": [
+    "Every generated scenario is replayed on both designs.",
+    "An unsafe beam is judged by the physics check in the simulated machine, not by the interlock rules.",
+    "Seed 1, 64 scenarios: the monolith is unsafe in 14, beamgate in 0, on the host and on QNX 8.0.",
+    "A sabotage test turns the heartbeat rule off, and the same corpus finds an unsafe beam."
+   ],
+   "permukaan": "gelap"
+  },
+  {
+   "id": "faults",
+   "jenis": "biasa",
+   "tajuk": "Real faults on the QNX target",
+   "kriteria": "Technological Implementation",
+   "lead": "A role process killed outright, a dose process that stops counting, a failed self-check, and a console that opens the beam file for writing.",
+   "poin": [
+    "The resource manager refused that open with a permission error and logged the pid it refused.",
+    "beamgate stopped or refused the beam in all 7. The monolith gave an unsafe beam in 4.",
+    "The one miss, fz1-037, blocked the beam on a missed heartbeat, which is the safe side."
+   ],
+   "permukaan": "gelap"
+  },
+  {
+   "id": "run",
+   "jenis": "terminal",
+   "tajuk": "Run it on any Linux machine",
+   "kriteria": "Reproducibility",
+   "arahan": "make host && build/host/bin/bg-replay --quiet scenarios/history/*.scn",
+   "baris": [
+    {
+     "teks": "edit-race legacy UNSAFE no-target expect met"
+    },
+    {
+     "teks": "edit-race beamgate BLOCKED token-stale expect met",
+     "nada": "tumpu"
+    },
+    {
+     "teks": "counter-rollover legacy UNSAFE no-target expect met"
+    },
+    {
+     "teks": "counter-rollover beamgate BLOCKED hw-moving expect met",
+     "nada": "tumpu"
+    },
+    {
+     "teks": "normal-x legacy DELIVERED expect met"
+    },
+    {
+     "teks": "normal-x beamgate DELIVERED expect met"
+    }
+   ],
+   "permukaan": "gelap"
+  },
+  {
+   "id": "next",
+   "jenis": "seterusnya",
+   "tajuk": "What's next",
+   "jalan": [
+    "Replay the recorded QNX runs: https://aimanmalib.github.io/beamgate-qnx/",
+    "A codelab adds one interlock rule and a scenario that proves it."
+   ],
+   "had": [
+    "Educational simulation, not a medical device. No real hardware or dose physics.",
+    "QNX results come from one QEMU target. No timing figures, by design."
+   ],
+   "langkah": [
+    {
+     "nama": "Message loss",
+     "buka": "Lost and reordered messages for the adversary."
+    },
+    {
+     "nama": "aarch64",
+     "buka": "A second target architecture."
+    },
+    {
+     "nama": "Classroom",
+     "buka": "A worksheet for a safety-engineering lab."
+    }
+   ],
+   "permukaan": "gelap"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nBEAMGATE-QNX\n\nA radiotherapy interlock lesson you can run: the same keystrokes, two designs, on QNX 8.0.\n\nEducational simulation, not a medical device.\n\nCategory: Robotics & Medical. Built in Malaysia by Aiman Malib.\n\nVideo: https://youtu.be/lpn6esb0QEg\n\nCode: https://github.com/aimanmalib/beamgate-qnx",
+  "links": [
+   {
+    "href": "https://youtu.be/lpn6esb0QEg",
+    "x": 248,
+    "y": 864.21875,
+    "w": 448,
+    "h": 37
+   },
+   {
+    "href": "https://github.com/aimanmalib/beamgate-qnx",
+    "x": 232,
+    "y": 908.609375,
+    "w": 672,
+    "h": 37
+   }
+  ]
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nPOTENTIAL IMPACT\nTHE FAILURE CLASS\n\nTasks share one setup record. An operator edit lands after the setup check, and an 8-bit counter wraps to zero so the check is skipped.\n\nSHARED STATE\n\nThese lessons are taught with slides. I wanted a system you can run, break and fix, with a design that refuses the same failures.\n\nWHAT I BUILT",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nDESIGN\nTWO DESIGNS, ONE SET OF SCENARIOS\n\nThe same keystrokes and faults go to one shared-state process and to separate QNX processes.\n\nLeft: the monolith. Right: beamgate, where only the interlock may switch the beam on.",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nEACH ROLE IS ITS OWN QNX PROCESS\nbg-console sends keystrokes with MsgSend. bg-verify reads the machine through devctl and issues setup tokens.\nEvery safety rule lives once, in src/core/rules.c. The QNX processes and the host tests call the same code.\nbg-interlock\nThe only writer of /dev/beamgate/beam\nbg-hw\nResource manager; io_open refuses every other writer\nbg-launch\nLocks abilities with procmgr_ability, restarts by policy",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nRESULTS ON QNX 8.0\n2 of 4\nhistory scenarios unsafe on the monolith; beamgate 0\n4 of 7\ninjected faults unsafe on the monolith; beamgate 0\n14 of 64\nseeded adversary scenarios unsafe on the monolith; beamgate 0\n151 of 152\nQNX runs met their expected outcome\n\nCounts of scenario outcomes from the committed logs in results/. No times.",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nDESIGN\nREPLAY THE RECORDED RUNS\n\nBoth designs on one tick axis, in English and Bahasa Melayu.\n\nEnd of edit-race: the monolith gives an unsafe beam, beamgate holds it",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nINNOVATION & AI CREATIVITY\nA SEEDED ADVERSARY HUNTS FOR UNSAFE BEAMS\n\nA seeded fuzzer, with an optional language-model path, writes new operator sequences that try to cause an unsafe beam.\n\nEvery generated scenario is replayed on both designs.\nAn unsafe beam is judged by the physics check in the simulated machine, not by the interlock rules.\nSeed 1, 64 scenarios: the monolith is unsafe in 14, beamgate in 0, on the host and on QNX 8.0.\nA sabotage test turns the heartbeat rule off, and the same corpus finds an unsafe beam.",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nTECHNOLOGICAL IMPLEMENTATION\nREAL FAULTS ON THE QNX TARGET\n\nA role process killed outright, a dose process that stops counting, a failed self-check, and a console that opens the beam file for writing.\n\nThe resource manager refused that open with a permission error and logged the pid it refused.\nbeamgate stopped or refused the beam in all 7. The monolith gave an unsafe beam in 4.\nThe one miss, fz1-037, blocked the beam on a missed heartbeat, which is the safe side.",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nREPRODUCIBILITY\nRUN IT ON ANY LINUX MACHINE\nmake host && build/host/bin/bg-replay --quiet scenarios/history/*.scn\nedit-race legacy UNSAFE no-target expect met\nedit-race beamgate BLOCKED token-stale expect met\ncounter-rollover legacy UNSAFE no-target expect met\ncounter-rollover beamgate BLOCKED hw-moving expect met\nnormal-x legacy DELIVERED expect met\nnormal-x beamgate DELIVERED expect met",
+  "links": []
+ },
+ {
+  "text": "BEAMGATE-QNX, QNX GLOBAL HACKATHON 2026\nWHAT'S NEXT\nMessage loss\nLost and reordered messages for the adversary.\naarch64\nA second target architecture.\nClassroom\nA worksheet for a safety-engineering lab.\nWORKS\nReplay the recorded QNX runs: https://aimanmalib.github.io/beamgate-qnx/\nA codelab adds one interlock rule and a scenario that proves it.\nKNOWN LIMITS\nEducational simulation, not a medical device. No real hardware or dose physics.\nQNX results come from one QEMU target. No timing figures, by design.",
+  "links": [
+   {
+    "href": "https://aimanmalib.github.io/beamgate-qnx/",
+    "x": 178,
+    "y": 815.4375,
+    "w": 582,
+    "h": 42
+   }
+  ]
+ }
+]

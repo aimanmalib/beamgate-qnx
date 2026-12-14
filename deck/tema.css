@@ -1,0 +1,30 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* Deck theme: the replay dashboard palette and type (ui/style.css) under the token names the deck engine reads.
+   Control-room navy, teal = held safe. Fonts: Atkinson Hyperlegible Next and Mono (OFL, ui/fonts/OFL.txt). */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-weight: 200 800;
+  src: url("../ui/fonts/atkinson-hyperlegible-next-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  font-style: normal;
+  font-weight: 200 800;
+  src: url("../ui/fonts/atkinson-hyperlegible-mono-latin.woff2") format("woff2");
+}
+:root {
+  --ink-0: #0b1620; --line-0: #2a3d4c; --text: #e9eef2; --mute: #9db0bf; --safe-ink: #6fe0d4;
+  --sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
+  --mono: "Atkinson Hyperlegible Mono", ui-monospace, Menlo, Consolas, monospace;
+  /* The engine paints its dark surface with --ink and its text with --paper, so the pair is set that way round:
+     every slide uses the dark surface, like the dashboard. */
+  --paper: var(--text);
+  --ink: var(--ink-0);
+  --accent: var(--safe-ink);
+  --muted: var(--mute);
+  --line: var(--line-0);
+  --font-display: var(--sans);
+  --font-body: var(--sans);
+  --font-mono: var(--mono);
+}

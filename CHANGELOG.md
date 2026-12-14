@@ -4,6 +4,7 @@ All notable changes, newest first. Counts come from `results/`.
 
 ## Unreleased
 
+- Slides: `docs/deck.pdf`, ten slides printed from `deck/kandungan.json` in the dashboard's colours. Every number on a slide comes from the README or the adversary report, and `tests/test_deck.py` checks it (decision 0017).
 - `tools/pages_site.py` copies the dashboard and the committed logs, scenarios and report it reads into a static site; `.github/workflows/pages.yml` publishes it to GitHub Pages when started by hand. No QNX software runs there (decision 0014).
 - The licence line now quotes the organiser's forum topic 45882: QNX asks entries not to publish evaluations of QNX's own software, and every figure here is for beamgate's own code. No timing figures are added (decision 0015).
 - The run claim now states the count from `results/qnx/RUN.md`: 151 of the 152 QNX runs met their expected outcome, and the one miss, `fz1-037`, blocked the beam on a missed heartbeat.
