@@ -4,6 +4,7 @@ All notable changes, newest first. Counts come from `results/`.
 
 ## Unreleased
 
+- The run claim now states the count from `results/qnx/RUN.md`: 151 of the 152 QNX runs met their expected outcome, and the one miss, `fz1-037`, blocked the beam on a missed heartbeat.
 - The README and the submission text name the historical case in one sourced paragraph (decision 0013); the maker is named nowhere, and the video, slides, dashboard and gallery stay without it.
 
 ## 1.0.0

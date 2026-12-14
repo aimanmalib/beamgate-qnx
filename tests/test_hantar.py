@@ -80,8 +80,8 @@ class HantarCounts(unittest.TestCase):
         self.assertEqual(bg_unsafe, 0)
 
     def test_misses_are_named_reasons_recorded_in_a_decision(self):
-        # "Every QNX outcome matches the host run": a missed expect line may only differ in the
-        # named reason of a BLOCKED beamgate run, and that scenario must be explained in ADR 0007.
+        # A missed expect line may only differ in the named reason of a BLOCKED beamgate run (the safe
+        # side), and that scenario must be explained in ADR 0007.
         adr = (ROOT / "docs/decisions/0007-ai-adversary.md").read_text(encoding="utf-8")
         for tag in SETS + ("tutorial",):
             for line in (RUNS / f"RUN-{tag}.md").read_text(encoding="utf-8").splitlines():
@@ -89,6 +89,22 @@ class HantarCounts(unittest.TestCase):
                     m = ROW.match(line)
                     self.assertEqual((m["design"], m["outcome"]), ("beamgate", "BLOCKED"), line)
                     self.assertIn(m["scn"].rsplit("/", 1)[-1].removesuffix(".scn"), adr, line)
+
+    def test_run_claim_counts_the_combined_record(self):
+        # The text states how many QNX runs met their expectation, counted from results/qnx/RUN.md,
+        # and names every miss in the same sentence. "outcome matches" overclaimed it.
+        lines = [l for l in (RUNS / "RUN.md").read_text(encoding="utf-8").splitlines() if ROW.match(l)]
+        met = sum(1 for l in lines if "expect met |" in l)
+        missed = [ROW.match(l)["scn"].rsplit("/", 1)[-1].removesuffix(".scn") for l in lines if "expect met |" not in l]
+        claim = f"{met} of the {len(lines)} QNX runs met their expected outcome."
+        readme = " ".join(README.read_text(encoding="utf-8").split())
+        for name, body in (("HANTAR", " ".join(self.desc.split())), ("README", readme)):
+            self.assertIn(claim, body, name)
+            sentence = body.split(claim, 1)[1].split(". ", 1)[0]
+            for scn in missed:
+                self.assertIn(f"`{scn}`", sentence, name)
+        for name, body in (("HANTAR", HANTAR.read_text(encoding="utf-8")), ("README", readme)):
+            self.assertNotIn("outcome matches", " ".join(body.split()), name)
 
 
 class HantarRules(unittest.TestCase):

@@ -70,7 +70,7 @@ All counts below are scenario outcomes, read from the committed logs. No times.
 | Injected faults (`scenarios/faults/`, 7 scenarios) | 14 | 4 of 7 | 0 | [`RUN-faults.md`](results/qnx/RUN-faults.md) |
 | AI adversary, seed 1 (`scenarios/generated/fuzz/`, 64 scenarios) | 128 | 14 of 64 | 0 | [`RUN-adversary.md`](results/qnx/RUN-adversary.md), [`REPORT.md`](results/adversary/REPORT.md) |
 
-On the two historical failure classes, beamgate blocks with `token-stale` (the edit after verification) and `hw-moving` (the wrapped counter case). In the forged beam write, the resource manager refuses the open with `EPERM`. Each QNX outcome matches the host run of the same scenario; the one place where the named reason differs (a dose process killed while the beam is on) is recorded in `docs/decisions/0007-ai-adversary.md`.
+On the two historical failure classes, beamgate blocks with `token-stale` (the edit after verification) and `hw-moving` (the wrapped counter case). In the forged beam write, the resource manager refuses the open with `EPERM`. 151 of the 152 QNX runs met their expected outcome. The one miss, `fz1-037`, blocked the beam on a missed heartbeat, which is the safe side (`results/qnx/RUN.md`, `docs/decisions/0007-ai-adversary.md`).
 
 ## Build and run it
 

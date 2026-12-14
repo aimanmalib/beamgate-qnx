@@ -62,7 +62,8 @@ The monolith gave an unsafe beam in 20 of 75 (the codelab scenario is not counte
 
 beamgate blocks the two historical failure classes with named rules, `token-stale` and `hw-moving`. When
 the console tries to switch the beam on by itself, the resource manager refuses the open with `EPERM`.
-Every QNX outcome matches the host run of the same scenario.
+151 of the 152 QNX runs met their expected outcome. The one miss, `fz1-037`, blocked the beam on a
+missed heartbeat, which is the safe side (`results/qnx/RUN.md`).
 
 The **AI adversary** is a seeded fuzzer that writes new operator sequences and faults and replays each on
 both designs. A **replay dashboard** plays the recorded QNX runs in English and Bahasa Melayu.
