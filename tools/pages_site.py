@@ -106,7 +106,6 @@ def build(out, root=ROOT):
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(root / rel, dest)
     (out / "index.html").write_text(landing(root), encoding="utf-8")
-    (out / ".nojekyll").write_text("", encoding="utf-8")
     return files
 
 

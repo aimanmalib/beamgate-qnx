@@ -68,7 +68,7 @@ class SiteBuild(unittest.TestCase):
     def test_static_files_only(self):
         total = 0
         for path in self.site.rglob("*"):
-            if not path.is_file() or path.name == ".nojekyll":
+            if not path.is_file():
                 continue
             self.assertIn(path.suffix, ALLOWED, path)
             with path.open("rb") as fh:
