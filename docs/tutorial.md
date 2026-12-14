@@ -312,4 +312,4 @@ The replay dashboard plays any run log. The dashboard already has words for `rx-
 
 - Make the limit depend on the mode: a separate limit for X-ray and electron treatments. You need two keys, and the rule reads `rx->mode`.
 - Add the same rule to `bg_rules_continue` and write a scenario that edits the dose while the beam is on. Which rule fires first today, and why?
-- Run the AI adversary (`python3 tools/adversary.py fuzz --seed 2 --count 64`) against your build and read `results/adversary/REPORT.md`.
+- Run the seeded adversary (`python3 tools/adversary.py fuzz --seed 2 --count 64`) against your build and read `results/adversary/REPORT.md`.

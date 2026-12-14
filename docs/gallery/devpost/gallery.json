@@ -76,7 +76,7 @@
    "id": "5-forged-write",
    "kind": "terminal",
    "title": "A forged beam write, refused by the OS",
-   "caption": "The console tries to switch the beam on by itself. The resource manager refuses the open with EPERM; true dose 0.",
+   "caption": "The console tries to switch the beam on by itself. The resource manager refuses the open; true dose 0.",
    "blocks": [
     {
      "log": "results/qnx/faults-forge-beam-beamgate.jsonl",
@@ -92,8 +92,8 @@
   {
    "id": "6-adversary",
    "kind": "terminal",
-   "title": "An AI adversary looked for unsafe sequences",
-   "caption": "A seeded AI adversary wrote 64 scenarios. 14 were unsafe on the monolith and 0 on beamgate, then all ran on QNX 8.0.",
+   "title": "A seeded adversary looked for unsafe sequences",
+   "caption": "A seeded adversary wrote 64 scenarios. 14 were unsafe on the monolith and 0 on beamgate, then all ran on QNX 8.0.",
    "blocks": [
     {
      "log": "results/adversary/REPORT.md",

@@ -32,7 +32,7 @@ These lessons are taught with slides. I wanted a system you can run, break and f
 - **The monolith.** One process with one shared setup record and a tick-driven task loop. I wrote it from the published report to reproduce two bug classes: an operator edit that lands after the setup check, and an 8-bit counter that wraps to zero so the check is skipped.
 - **beamgate.** The same machine as separate QNX processes. `bg-console` takes operator input. `bg-verify` compares the prescription with what the simulated hardware reports and issues a numbered setup token that expires after a set number of ticks. `bg-dose` runs twice, as two independent dose channels. `bg-interlock` is the only process allowed to open `/dev/beamgate/beam` for writing, and it does so only with a valid token, fresh heartbeats from every role and both dose channels in range. `bg-hw` is the resource manager that simulates the hardware. `bg-launch` starts everything, locks process abilities and treats any dead child as beam off.
 - **One rulebook.** Every safety rule lives once, in `src/core/`, in portable C. The QNX processes call it. The host tests call it. Nothing is duplicated.
-- **AI adversary.** A seeded fuzzer, with an optional language-model path, writes new operator sequences that try to cause an unsafe beam. Every generated scenario is replayed on both designs.
+- **Seeded adversary.** A seeded fuzzer, with an optional language-model path, writes new operator sequences that try to cause an unsafe beam. Every generated scenario is replayed on both designs.
 
 ## See it run
 
@@ -68,7 +68,7 @@ All counts below are scenario outcomes, read from the committed logs. No times.
 |---|---|---|---|---|
 | History (`scenarios/history/`, 4 scenarios) | 8 | 2 of 4 | 0 | [`RUN-history.md`](results/qnx/RUN-history.md) |
 | Injected faults (`scenarios/faults/`, 7 scenarios) | 14 | 4 of 7 | 0 | [`RUN-faults.md`](results/qnx/RUN-faults.md) |
-| AI adversary, seed 1 (`scenarios/generated/fuzz/`, 64 scenarios) | 128 | 14 of 64 | 0 | [`RUN-adversary.md`](results/qnx/RUN-adversary.md), [`REPORT.md`](results/adversary/REPORT.md) |
+| Seeded adversary, seed 1 (`scenarios/generated/fuzz/`, 64 scenarios) | 128 | 14 of 64 | 0 | [`RUN-adversary.md`](results/qnx/RUN-adversary.md), [`REPORT.md`](results/adversary/REPORT.md) |
 
 On the two historical failure classes, beamgate blocks with `token-stale` (the edit after verification) and `hw-moving` (the wrapped counter case). In the forged beam write, the resource manager refuses the open with `EPERM`. 151 of the 152 QNX runs met their expected outcome. The one miss, `fz1-037`, blocked the beam on a missed heartbeat, which is the safe side (`results/qnx/RUN.md`, `docs/decisions/0007-ai-adversary.md`).
 
@@ -137,7 +137,7 @@ What exists today:
 - Sabotage tests: the host gate builds a broken copy (rules removed, or the counter bug fixed) and checks that the scenarios notice.
 - Runs on a real QNX 8.0 target (x86_64, QEMU): the four history scenarios on both designs, with the same outcomes as on the host (`results/qnx/RUN-history.md`). `scripts/qnx-sync.sh`, `qnx-build.sh` and `qnx-run.sh` make the runs.
 - Seven fault scenarios in `scenarios/faults/`, run on the host and on QNX (`results/qnx/RUN-faults.md`): beamgate blocks all 7 with a named reason, the monolith gives an unsafe beam in 4.
-- The AI adversary in `tools/adversary.py`: a seeded fuzzer (and an optional language-model path) writes scenarios, replays them on both designs and reports what the physics check saw (`results/adversary/REPORT.md`). Seed 1, 64 scenarios: the monolith is unsafe in 14, beamgate in 0, on the host and on QNX 8.0 (`results/qnx/RUN-adversary.md`). A sabotage test turns the heartbeat rule off and the same corpus finds an unsafe beam.
+- The seeded adversary in `tools/adversary.py`: a seeded fuzzer (and an optional language-model path) writes scenarios, replays them on both designs and reports what the physics check saw (`results/adversary/REPORT.md`). Seed 1, 64 scenarios: the monolith is unsafe in 14, beamgate in 0, on the host and on QNX 8.0 (`results/qnx/RUN-adversary.md`). A sabotage test turns the heartbeat rule off and the same corpus finds an unsafe beam.
 - Decision records in [`docs/decisions/`](docs/decisions/).
 
 - The replay dashboard in `ui/` (see [Replay dashboard](#replay-dashboard)).

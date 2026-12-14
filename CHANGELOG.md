@@ -5,6 +5,8 @@ All notable changes, newest first. Counts come from `results/`.
 ## Unreleased
 
 - The run claim now states the count from `results/qnx/RUN.md`: 151 of the 152 QNX runs met their expected outcome, and the one miss, `fz1-037`, blocked the beam on a missed heartbeat.
+- "AI adversary" is now "seeded adversary" in the README, the submission text, the form sheet, the tutorial, the dashboard note and gallery card 6: the recorded corpus comes from a seeded generator, and the optional language-model path was not used for it.
+- Gallery card 5 caption drops the errno name and reads "The resource manager refuses the open; true dose 0." The card itself still shows the logged refusal.
 - The README and the submission text name the historical case in one sourced paragraph (decision 0013); the maker is named nowhere, and the video, slides, dashboard and gallery stay without it.
 
 ## 1.0.0

@@ -58,14 +58,14 @@ The monolith gave an unsafe beam in 20 of 75 (the codelab scenario is not counte
 |---|---|---|
 | History, the two failure classes plus two normal treatments | 2 of 4 | 0 of 4 |
 | Injected faults: killed, stalled and corrupt processes, a forged beam write, an expired token | 4 of 7 | 0 of 7 |
-| AI adversary, seed 1 | 14 of 64 | 0 of 64 |
+| Seeded adversary, seed 1 | 14 of 64 | 0 of 64 |
 
 beamgate blocks the two historical failure classes with named rules, `token-stale` and `hw-moving`. When
 the console tries to switch the beam on by itself, the resource manager refuses the open with `EPERM`.
 151 of the 152 QNX runs met their expected outcome. The one miss, `fz1-037`, blocked the beam on a
 missed heartbeat, which is the safe side (`results/qnx/RUN.md`).
 
-The **AI adversary** is a seeded fuzzer that writes new operator sequences and faults and replays each on
+The **seeded adversary** is a fuzzer that writes new operator sequences and faults and replays each on
 both designs. A **replay dashboard** plays the recorded QNX runs in English and Bahasa Melayu.
 
 ## How I built it
@@ -121,7 +121,7 @@ bilingual replay dashboard that works on a phone.
 **Potential Impact.** A runnable lesson in safety-critical software design for students and engineers:
 the classic failure classes, reproduced, and a design that refuses them on a real-time OS.
 
-**Innovation & AI Creativity.** An AI adversary that hunts for unsafe beams on both designs, judged by
+**Innovation & AI Creativity.** A seeded adversary that hunts for unsafe beams on both designs, judged by
 physics rather than by the rules it tries to break, with a sabotage test that proves the search can see.
 <!-- huraian akhir -->
 

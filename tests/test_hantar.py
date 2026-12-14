@@ -106,6 +106,16 @@ class HantarCounts(unittest.TestCase):
         for name, body in (("HANTAR", HANTAR.read_text(encoding="utf-8")), ("README", readme)):
             self.assertNotIn("outcome matches", " ".join(body.split()), name)
 
+    def test_adversary_is_called_seeded_not_ai(self):
+        # The recorded corpus comes from a seeded generator; the optional model path never produced it.
+        # The video and its description mirror the uploaded cut and are left as they are.
+        public = ("docs/hantar/HANTAR.md", "README.md", "docs/hantar/BORANG.md", "docs/tutorial.md",
+                  "docs/gallery/devpost/gallery.json", "docs/gallery/devpost/README.md", "ui/strings.json")
+        for rel in public:
+            body = " ".join((ROOT / rel).read_text(encoding="utf-8").split()).lower()
+            self.assertNotIn("ai adversary", body, rel)
+            self.assertNotIn("penyerang ai", body, rel)
+
 
 class HantarRules(unittest.TestCase):
     def setUp(self):

@@ -10,7 +10,7 @@ Each image is 1500 x 1000 PNG. The first one is the thumbnail. Every line on a t
 | `2-designs.png` | Left, one process and one shared setup record. Right, separate QNX processes; only the interlock may open the beam. | `docs/media/designs.svg` |
 | `3-history.png` | I rebuilt two known failure classes as operator scenarios. On QNX 8.0 the monolith goes unsafe; beamgate blocks both. | `results/qnx/RUN-history.md` |
 | `4-faults.png` | Faults injected into live QNX 8.0 processes: beamgate blocked all seven and named why. The monolith went unsafe in 4. | `results/qnx/RUN-faults.md` |
-| `5-forged-write.png` | The console tries to switch the beam on by itself. The resource manager refuses the open with EPERM; true dose 0. | `results/qnx/faults-forge-beam-beamgate.jsonl`, `results/qnx/RUN-faults.md` |
-| `6-adversary.png` | A seeded AI adversary wrote 64 scenarios. 14 were unsafe on the monolith and 0 on beamgate, then all ran on QNX 8.0. | `results/adversary/REPORT.md`, `results/qnx/RUN-adversary.md` |
+| `5-forged-write.png` | The console tries to switch the beam on by itself. The resource manager refuses the open; true dose 0. | `results/qnx/faults-forge-beam-beamgate.jsonl`, `results/qnx/RUN-faults.md` |
+| `6-adversary.png` | A seeded adversary wrote 64 scenarios. 14 were unsafe on the monolith and 0 on beamgate, then all ran on QNX 8.0. | `results/adversary/REPORT.md`, `results/qnx/RUN-adversary.md` |
 | `7-codelab.png` | The codelab adds a dose limit in config and one rule in C. A dose of 900 is then blocked on QNX 8.0 with rx-limit. | `docs/tutorial.md`, `results/qnx/RUN-tutorial.md` |
 | `8-bahasa.png` | The dashboard also speaks Bahasa Melayu. Here the forged beam write from the QNX 8.0 run is held and the reason named. | `results/qnx/faults-forge-beam-beamgate.jsonl`, `results/qnx/faults-forge-beam-legacy.jsonl`, `results/qnx/RUN-faults.md` |
