@@ -3,7 +3,7 @@
 # Runs ON the QNX target, from the beamgate work folder (sent by scripts/qnx-killtime.sh; QNX sh, no bash).
 #   sh qnx-killtime-target.sh OUT_DIR RUNS FILE.scn
 # Each run: bg-launch plays FILE.scn (a normal treatment), build/qnx/killtime waits for beam=on,
-# kills the interlock process and times the beam drop. Writes OUT_DIR/<i>.{jsonl,err,time,rc},
+# kills the interlock process and times the beam drop. Writes OUT_DIR/<i>.{jsonl,err,kerr,time,rc},
 # OUT_DIR/pids and OUT_DIR/boot-changed if the target rebooted.
 set -u
 out=$1; runs=$2; scn=$3
@@ -24,9 +24,10 @@ while [ "$i" -le "$runs" ]; do
   ip=""; k=0
   while [ -z "$ip" ] && [ "$k" -lt 500 ]; do ip=$(ilpid); k=$((k + 1)); done
   if [ -n "$ip" ]; then
-    build/qnx/killtime "$ip" >"$out/$i.time" 2>>"$out/$i.err"; echo $? >"$out/$i.rc"
+    echo "interlock $ip" >>"$out/pids"
+    build/qnx/killtime "$ip" >"$out/$i.time" 2>"$out/$i.kerr"; echo $? >"$out/$i.rc"
   else
-    echo "no interlock" >>"$out/$i.err"; echo 9 >"$out/$i.rc"
+    echo "no interlock" >"$out/$i.kerr"; echo 9 >"$out/$i.rc"
   fi
   wait "$lp"
   i=$((i + 1))

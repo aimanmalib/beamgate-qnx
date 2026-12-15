@@ -36,8 +36,10 @@ def rows(raw, runs):
         rc = (raw / f"{i}.rc").read_text(encoding="utf-8").strip() if (raw / f"{i}.rc").exists() else "none"
         m = LINE.search(t)
         oc, why = outcome(raw / f"{i}.jsonl")
+        err = (raw / f"{i}.kerr").read_text(encoding="utf-8") if (raw / f"{i}.kerr").exists() else ""
+        note = [x.strip() for x in err.splitlines() if x.startswith(("killtime:", "no interlock"))]
         out.append({"run": i, "us": int(m.group(1)) if m else None, "reads": int(m.group(2)) if m else None,
-                    "rc": rc, "outcome": oc, "reason": why})
+                    "rc": rc, "outcome": oc, "reason": why, "note": note[-1] if note else ""})
     return out
 
 
@@ -49,7 +51,7 @@ def write(rs, uname, sha, probe, scn, dest):
         us = r["us"] if r["us"] is not None else "none"
         reads = r["reads"] if r["reads"] is not None else "none"
         log.append(f"run={r['run']} kill_to_beam_off_us={us} reads={reads} rc={r['rc']} "
-                   f"outcome={r['outcome']} reason={r['reason']}")
+                   f"outcome={r['outcome']} reason={r['reason']}" + (f" note={r['note']!r}" if r["note"] else ""))
     (dest / "kill-interlock.log").write_text("\n".join(log) + "\n", encoding="utf-8")
     good = [r for r in rs if r["us"] is not None and r["rc"] == "0"]
     us = sorted(r["us"] for r in good)
