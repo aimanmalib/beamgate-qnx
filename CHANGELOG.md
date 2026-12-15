@@ -2,6 +2,10 @@
 
 All notable changes, newest first. Counts come from `results/`.
 
+## 1.0.2
+
+- One timing result for my own code: kill the interlock with `SIGKILL` while the beam is on and time the beam drop. 30 runs on the QNX 8.0 target, all 30 blocked, median 636 µs (min 340, max 1108), on an emulated CPU. `scripts/qnx-killtime.sh`, `tools/qnx/killtime.c`, `results/timing/`, `tests/test_killtime.py`; not a measurement of QNX (decision 0018).
+
 ## 1.0.1
 
 - The README's first lines link the slides, the hosted replay demo and the 135 s demo video; the submission text and form sheet list the hosted replay demo and the slides.

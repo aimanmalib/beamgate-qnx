@@ -64,7 +64,7 @@ It is a static page with no build step and no network access. It makes no decisi
 
 ## Results
 
-All counts below are scenario outcomes, read from the committed logs. No times.
+All counts below are scenario outcomes, read from the committed logs. The one timing result has its own section, [Timing my own code](#timing-my-own-code).
 
 | Scenario set | Runs on QNX 8.0 | Monolith unsafe | beamgate unsafe | Record |
 |---|---|---|---|---|
@@ -149,9 +149,11 @@ What exists today:
 
 [`docs/tutorial.md`](docs/tutorial.md) walks through adding one interlock rule: a prescription may not ask for more dose than a configured limit. You put the limit in `config/rules.conf`, write the rule once in `src/core/rules.c`, let the tests show you the two places you forgot, write a scenario where the operator types 900 by mistake, and run it on both designs on the host and on QNX. You write no QNX-specific code, because the QNX processes call the same rulebook. I ran the finished codelab on the QNX 8.0 target: beamgate blocks the dose of 900 with `rx-limit` and the monolith delivers it ([`results/qnx/RUN-tutorial.md`](results/qnx/RUN-tutorial.md)).
 
-## Why no timing numbers
+## Timing my own code
 
-QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). Every figure here is for beamgate's own code. Every log counts simulation ticks instead of time. What it shows is behaviour: which design gives an unsafe beam, which one refuses it, and the rule that fired.
+QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). Every figure here is for beamgate's own code. The scenario logs count simulation ticks instead of time. What they show is behaviour: which design gives an unsafe beam, which one refuses it, and the rule that fired.
+
+One path of my own code is timed. `scripts/qnx-killtime.sh` builds a small probe (`tools/qnx/killtime.c`) on the target, starts a normal X-ray treatment, waits until the beam is on, and kills the interlock process with `SIGKILL`. The interlock's beam connection closes and `bg-hw` drops the beam. I ran it 30 times on the QNX 8.0 target: the beam went off in all 30, and every run ended `BLOCKED heartbeat`. From the kill to the status file reading `beam=off`: median 636 µs, min 340 µs, max 1108 µs ([`results/timing/README.md`](results/timing/README.md)). These numbers are for my own code, on an emulated CPU. They are not a measurement of QNX and are not compared with any other system (`docs/decisions/0018-time-my-own-code.md`).
 
 ## Tests
 
@@ -161,7 +163,7 @@ QNX asks entries not to publish evaluations of QNX's own software (forum topic 4
 
 - C11 for target code. `src/core/` is portable C, counts simulation ticks and never reads a wall clock.
 - Values that change (restart policy, rule limits, UI text) live in `config/` and `ui/strings.json`, not in code.
-- QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). Every figure here is for beamgate's own code. Results are counts of scenario outcomes in simulation ticks.
+- QNX asks entries not to publish evaluations of QNX's own software (forum topic 45882). Every figure here is for beamgate's own code. Results are counts of scenario outcomes in simulation ticks, plus one timed path of my own code.
 
 ## Limits
 
@@ -169,7 +171,7 @@ QNX asks entries not to publish evaluations of QNX's own software (forum topic 4
 - This is a teaching simulator. There is no real hardware, no real dose physics and no clinical meaning in any number it prints.
 - It shows that a design refuses specific failure classes in specific scenarios. It does not prove a system safe.
 - QNX results come from one QEMU target. CI runs host tests only, because no QNX software runs in CI.
-- No timing, latency or jitter figures, by design (see Design rules).
+- One timing figure only, for my own code on an emulated CPU ([Timing my own code](#timing-my-own-code)). No figure for QNX itself, and no comparison with another OS.
 
 ## Bahasa Melayu
 

@@ -1,0 +1,35 @@
+# target: QNX qnx-target 8.0.0 2026/06/05-16:26:03EDT x86pc x86_64
+# repo: ca0ec7b62eb8
+# probe: tools/qnx/killtime.c sha256 a9633e9f22a96480
+# scenario: scenarios/history/normal-x.scn
+# kill = SIGKILL to bg-interlock while beam=on; time = until /dev/beamgate/status reads beam=off
+run=1 kill_to_beam_off_us=577 reads=2 rc=0 outcome=BLOCKED reason=heartbeat
+run=2 kill_to_beam_off_us=704 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=3 kill_to_beam_off_us=521 reads=2 rc=0 outcome=BLOCKED reason=heartbeat
+run=4 kill_to_beam_off_us=537 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=5 kill_to_beam_off_us=937 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=6 kill_to_beam_off_us=579 reads=2 rc=0 outcome=BLOCKED reason=heartbeat
+run=7 kill_to_beam_off_us=373 reads=1 rc=0 outcome=BLOCKED reason=heartbeat
+run=8 kill_to_beam_off_us=340 reads=1 rc=0 outcome=BLOCKED reason=heartbeat
+run=9 kill_to_beam_off_us=701 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=10 kill_to_beam_off_us=936 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=11 kill_to_beam_off_us=572 reads=3 rc=0 outcome=BLOCKED reason=heartbeat
+run=12 kill_to_beam_off_us=648 reads=3 rc=0 outcome=BLOCKED reason=heartbeat
+run=13 kill_to_beam_off_us=572 reads=3 rc=0 outcome=BLOCKED reason=heartbeat
+run=14 kill_to_beam_off_us=1108 reads=5 rc=0 outcome=BLOCKED reason=heartbeat
+run=15 kill_to_beam_off_us=713 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=16 kill_to_beam_off_us=625 reads=2 rc=0 outcome=BLOCKED reason=heartbeat
+run=17 kill_to_beam_off_us=936 reads=5 rc=0 outcome=BLOCKED reason=heartbeat
+run=18 kill_to_beam_off_us=823 reads=3 rc=0 outcome=BLOCKED reason=heartbeat
+run=19 kill_to_beam_off_us=668 reads=3 rc=0 outcome=BLOCKED reason=heartbeat
+run=20 kill_to_beam_off_us=1099 reads=2 rc=0 outcome=BLOCKED reason=heartbeat
+run=21 kill_to_beam_off_us=602 reads=2 rc=0 outcome=BLOCKED reason=heartbeat
+run=22 kill_to_beam_off_us=774 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=23 kill_to_beam_off_us=508 reads=3 rc=0 outcome=BLOCKED reason=heartbeat
+run=24 kill_to_beam_off_us=739 reads=4 rc=0 outcome=BLOCKED reason=heartbeat
+run=25 kill_to_beam_off_us=605 reads=1 rc=0 outcome=BLOCKED reason=heartbeat
+run=26 kill_to_beam_off_us=731 reads=1 rc=0 outcome=BLOCKED reason=heartbeat
+run=27 kill_to_beam_off_us=492 reads=1 rc=0 outcome=BLOCKED reason=heartbeat
+run=28 kill_to_beam_off_us=425 reads=1 rc=0 outcome=BLOCKED reason=heartbeat
+run=29 kill_to_beam_off_us=889 reads=2 rc=0 outcome=BLOCKED reason=heartbeat
+run=30 kill_to_beam_off_us=578 reads=3 rc=0 outcome=BLOCKED reason=heartbeat
